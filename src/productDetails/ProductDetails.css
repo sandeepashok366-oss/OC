@@ -1,0 +1,880 @@
+.product-details {
+    width: 100%;
+    max-width: 1440px;
+    margin: 25px auto 0;
+    padding: 6px var(--page-gutter, 8px) 10px;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 10px;
+    box-sizing: border-box;
+}
+
+.product-details *,
+.product-details *::before,
+.product-details *::after {
+    box-sizing: border-box;
+}
+
+.product-details-img,
+.product-details-title,
+.product-details-trends {
+    min-width: 0;
+    min-height: 500px;
+    padding: 10px;
+}
+
+
+
+/* ---------- Section 1 ---------- */
+.product-details .product-details-img {
+    flex: 1.4;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
+    background: white;
+  
+    color: #333;
+}
+
+.product-details .main-img {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    max-width: 460px;
+    margin: 0 0 0 -60px;
+}
+
+.main-img-area {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: white;
+    cursor: crosshair;
+}
+
+.main-img-area img,
+.zoom-content img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.zoom-lens {
+    position: absolute;
+    background: rgba(70, 130, 220, 0.25);
+    border: 1px solid #4682dc;
+    pointer-events: none;
+}
+
+.zoom-box {
+    position: absolute;
+    top: 0;
+    left: calc(100% + 20px);
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: white;
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.zoom-content {
+    position: absolute;
+}
+
+.zoom-content img {
+    max-width: none;
+}
+
+.img-icons {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.img-icons span {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+}
+
+.img-icons svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: #333;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------- Thumbnails (left side column) ---------- */
+.product-details .thumbnails-img {
+    position: relative;
+    z-index: 2;
+    order: -1;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    gap: 12px;
+}
+
+.thumbnails {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    padding: 3px;
+    background: white;
+    border: 1px solid #888;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.thumbnails img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.thumbnails.active {
+    border-color: #007185;
+    box-shadow: 0 0 4px 2px rgba(0, 113, 133, 0.45);
+}
+
+/* .image-click h3{
+    color: rgb(9, 9, 100);
+} */
+ .image-click {
+    display: block;
+    margin: 10px auto 0;   /* image ke niche center */
+    border: none;
+    background: none;
+    color: #007185;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.image-click:hover { text-decoration: underline; }
+/* ---------- Section 2 ---------- */
+.product-details-title {
+    flex: 1.5;
+    background: white;
+    color: black;
+   
+    text-align: left;
+   
+}
+
+.product-details-title h1 {
+    font-size: var(--product-heading);
+    
+    margin: 0 0 8px;
+    font-weight: bold;
+}
+
+.product-details-title h2 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 16px 0 6px;
+}
+
+.product-details-title p {
+    margin: 0 0 6px;
+    line-height: 1.6;
+}
+
+.product-details-title ul {
+    list-style: disc;
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.5;
+}
+
+.product-details-title hr {
+    border: 0;
+    border-top: 1px solid #ddd;
+    margin: 12px 0;
+}
+
+.rating {
+    color: #c76b00;
+}
+
+.price {
+    font-size: 26px;
+    font-weight: 600;
+    margin: 8px 0;
+}
+
+.discount {
+    color: #cc0c39;
+    font-weight: 400;
+}
+
+.mrp {
+    color: #666;
+}
+
+.product-details-title li {
+    margin-bottom: 6px;
+}
+
+/* ---------- Accordion (paanchon headings) ---------- */
+.product-details .pd-acc .pd-acc-title {
+    width: 100%;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.product-details .pd-acc .pd-acc-btn {
+    position: relative;
+    display: block;
+    width: 100% !important;
+    margin: 0;
+    padding: 4px 32px 4px 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* icon hamesha right side me, heading ki line me */
+.product-details .pd-acc .pd-acc-btn svg {
+    position: absolute !important;
+    top: 50%;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    transform: translateY(-50%);
+}
+
+.product-details .pd-acc .pd-acc-body {
+    padding-top: 8px;
+}
+
+.pd-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.pd-table th,
+.pd-table td {
+    padding: 9px 6px;
+    border-bottom: 1px solid #e5e5e5;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.5;
+}
+
+.pd-table th {
+    width: 40%;
+    color: #555;
+    font-weight: 700;
+}
+
+/* ---------- Section 3 ---------- */
+.product-details-trends {
+    flex: 0.8;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background:white;
+    color: rgb(24, 2, 2);
+}
+
+.side-img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background: white;
+    border-radius: 8px;
+}
+
+.stock {
+    color: green;
+    margin: 0;
+}
+
+.cart-btn,
+.buy-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 24px;
+    font-size: 16px;
+    color: #111;
+    cursor: pointer;
+}
+
+.cart-btn {
+    background: #ffd814;
+}
+
+.buy-btn {
+    background: #ffa41c;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.quantity button {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    background: white;
+    color: #111;
+    cursor: pointer;
+}
+
+.rating-view-btn,
+.more-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #007185;
+    cursor: pointer;
+    font: inherit;
+    text-decoration: underline;
+}
+
+/* ---------- Rating popup ---------- */
+.rating { margin-bottom: 6px; line-height: 1.6; }
+
+.rating-hover {
+  position: relative;
+  display: inline-block;
+}
+
+/* padding-top se mouse le jaate waqt popup band nahi hota */
+.rating-pop-wrap {
+  position: absolute;
+  top: 100%;
+  left: -140px;
+  padding-top: 10px;
+  z-index: 30;
+}
+
+.rating-pop {
+  position: relative;
+  width: 320px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+  color: #111;
+}
+
+/* upar wala chhota teer */
+.rating-pop::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 152px;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-top: 1px solid #ccc;
+  border-left: 1px solid #ccc;
+  transform: rotate(45deg);
+}
+
+.rating-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  border: none;
+  background: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.rating-pop .rating-pop-title {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.rating-pop-title span { color: #c76b00; }
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.rating-star {
+  width: 46px;
+  font-size: 14px;
+  color: #007185;
+}
+
+/* pill shape bar, percentage andar */
+.rating-bar {
+  flex: 1;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #bbb;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--bar-color) var(--fill),
+    #f8fafc var(--fill)
+  );
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.rating-emoji {
+  width: 24px;
+  font-size: 19px;
+  text-align: center;
+}
+
+/* ---------- Mobile / tablet ---------- */
+@media (max-width: 900px) {
+    .product-details {
+        flex-direction: column;
+    }
+
+    .product-details .product-details-img {
+        flex: none;
+        flex-direction: column;
+        align-items: stretch;
+        min-height: 0;
+    }
+
+    .product-details .main-img {
+        flex: none;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .product-details .thumbnails-img {
+        order: 0;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .zoom-box,
+    .zoom-lens {
+        display: none;
+    }
+}
+
+/* price ke bagal mein chhota button */
+.price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.price-row .price {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.price-row .atc {
+  width: 150px;            
+  height: 42px;            
+  margin: 0 0 4px;
+  border-radius: 12px;
+  font-size: 15px;
+  box-shadow: 0 4px 0 #b97800;
+}
+
+.price-row .atc:active { box-shadow: 0 1px 0 #b97800; }
+.price-row .atc.done   { box-shadow: 0 4px 0 #0f6b31; }
+
+/*  */
+.price-row .atc-mover { width: 36px; margin-left: 6px; }
+.price-row .atc-cart  { width: 36px; height: 30px; bottom: 4px; }
+.price-row .atc-item  { width: 14px; height: 20px; left: 13px; animation-name: atc-drop-sm; }
+.price-row .atc-added svg { width: 20px; height: 20px; }
+
+@keyframes atc-drop-sm {
+  to { top: 10px; transform: rotate(360deg); }
+}
+
+
+
+
+/* "In stock" ke bagal mein chhota Buy Now */
+.stock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stock-row .wrapper {
+  width: 150px;          /* Add to Cart jitni chaudai */
+  height: 56px;
+}
+
+/* button, truck aur Order teeno ek saath chhote */
+.stock-row .stage {
+  zoom: 0.625;           /* 240px x 0.625 = 150px */
+  flex-shrink: 0;
+}
+
+.stock-row .buy        { box-shadow: 0 6px 0 #1e40af; }
+.stock-row .buy:active { box-shadow: 0 2px 0 #1e40af; }
+.stock-row .order      { box-shadow: 0 6px 0 #0f6b31; }
+
+/* ---------- Sticky: sirf desktop par ---------- */
+@media (min-width: 901px) {
+    .product-details .product-details-img,
+    .product-details .product-details-trends {
+        position: sticky;
+        top: 80px;               /* navbar fixed ho to 70px */
+        align-self: flex-start;  /* sticky ke liye zaroori */
+        min-height: 0;
+    }
+
+    .product-details .product-details-img {
+        z-index: 5;              /* zoom box upar dikhe */
+    }
+}
+.side-community {
+    position: relative;
+    height: 260px;          /* height yahan se badhao ya ghatao */
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.side-community img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.side-community-text {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 50px 14px 14px;
+    color: #fff;
+    background: linear-gradient(transparent, rgba(10, 15, 35, 0.9) 45%);
+}
+
+.side-community-text h3 {
+    margin: 0 0 4px;
+    font-size: 18px;
+}
+
+.side-community-text p {
+    margin: 0 0 10px;
+    font-size: 13px;
+}
+
+.side-community-text button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #0b57d0;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ---------- Last section: zyada gap ---------- */
+.product-details .product-details-trends {
+    gap: 18px;
+}
+
+/* ---------- Rating card ---------- */
+.product-details-trends .rating-pop-w {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+}
+
+.product-details-trends .rating-pop-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.product-details-trends .rating-row {
+    margin-bottom: 8px;
+}
+
+.product-details-trends .rating-row:last-child {
+    margin-bottom: 0;
+}
+
+/* ---------- Buy card ---------- */
+.buy-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px 14px 14px;
+    background: linear-gradient(180deg, #fffaf0, #fff 45%);
+    border: 1px solid #f0e2bd;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+}
+
+/* upar wali golden line */
+.buy-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 18px;
+    right: 18px;
+    height: 3px;
+    border-radius: 0 0 6px 6px;
+    background: linear-gradient(90deg, #b8860b, #ffd700, #b8860b);
+}
+
+.buy-card .price {
+    font-size: 30px;
+    font-weight: 800;
+    color: #14215a;
+}
+
+/* In stock ko green badge */
+.buy-card .stock {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #e7f8ec;
+    color: #15803d;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.buy-card .stock::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #16a34a;
+}
+
+.buy-card .qty-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px dashed #e3d3a8;
+    font-weight: 600;
+}
+
+/* ---------- Teeno cards ke beech gap ---------- */
+.product-details .product-details-trends {
+    gap: 28px;
+      /* column page ke saath scroll ho, rating na kate */
+}
+
+/* ---------- Price aur buttons ---------- */
+.buy-card .price-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.buy-card .price-info {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.buy-card .price-row .atc {
+    width: 200px;
+    height: 54px;
+}
+
+.buy-card .stock-row { justify-content: center; }
+
+.buy-card .stock-row .wrapper {
+    width: 200px;
+    height: auto;
+}
+
+.buy-card .stock-row .stage { zoom: 0.833; }   /* 240px x 0.833 = 200px */
+
+/* ---------- Simple "In stock" ---------- */
+.buy-card .stock {
+    padding: 0;
+    background: none;
+    border-radius: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #f4f8f5;
+}
+
+.buy-card .stock::before {
+    content: "✓";
+    width: auto;
+    height: auto;
+    background: none;
+}
+
+
+/* ---------- Price, Add to Cart, Buy Now: ek ke neeche ek ---------- */
+.product-details .buy-card .price-row,
+.product-details .buy-card .stock-row {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.product-details .buy-card .price-row .price {
+    margin: 0;
+    text-align: center;
+}
+
+.product-details .buy-card .price-row .atc {
+    width: 200px;
+    height: 52px;
+    margin: 0 0 4px;
+}
+
+.product-details .buy-card .stock-row .wrapper {
+    width: 200px;
+    height: auto;
+}
+
+.product-details .buy-card .stock-row .stage {
+    zoom: 0.833;   /* Buy Now bhi 200px */
+}
+
+/* ========== Amazon jaisi typography (middle section) ========== */
+.product-details .product-details-title {
+    font-family: "Amazon Ember", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    color: #0f1111;
+}
+
+/* Main heading */
+.product-details .product-details-title h1 {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 32px;
+    margin: 0 0 4px;
+}
+
+/* Rating */
+.product-details .product-details-title .rating {
+    font-size: 14px;
+    line-height: 20px;
+    margin-bottom: 10px;
+}
+
+/* Discount aur price */
+.product-details .product-details-title .price {
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 36px;
+    margin: 0;
+}
+
+.product-details .product-details-title .discount {
+    font-weight: 300;
+    color: #cc0c39;
+}
+
+.product-details .product-details-title .mrp {
+    font-size: 12px;
+    line-height: 18px;
+    color: #565959;
+    margin: 0;
+}
+
+/* Subheadings */
+.product-details .product-details-title .pd-acc .pd-acc-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    margin: 0;
+}
+
+/* Description aur bullet points */
+.product-details .product-details-title .desc-text,
+.product-details .product-details-title li {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+}
+
+.product-details .product-details-title li {
+    margin-bottom: 4px;
+}
+
+/* Table: bina lines ke, Amazon jaisi */
+.product-details .pd-table th,
+.product-details .pd-table td {
+    padding: 3px 12px 3px 0;
+    border: none;
+    font-size: 14px;
+    line-height: 20px;
+    color: #0f1111;
+}
+
+.product-details .pd-table th {
+    width: 35%;
+    font-weight: 700;
+}
+
+.product-details .product-details-title hr {
+    margin: 10px 0;
+}
+
+@media (min-width: 901px) {
+    .product-details .product-details-trends {
+        position: sticky;
+        bottom: 20px;            /* top: min(80px, calc(100vh - 890px)) ki jagah */
+        align-self: flex-end;    /* column ke bottom tak naturally scroll ho */
+        max-height: none;
+        overflow: visible;
+    }
+}

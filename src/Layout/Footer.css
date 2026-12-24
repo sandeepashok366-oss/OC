@@ -1,0 +1,270 @@
+.dsf-footer {
+  position: relative;
+  width: 100%;
+  margin-top: 20px;
+  background: #0e0e12;
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+
+
+.dsf-curve {
+  position: relative;
+  height: 60px;
+  background: #fff;
+}
+
+.dsf-curve::after {
+  content: "";
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -1px;
+  height: 60px;
+  background: #0e0e12;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+
+
+.dsf-newsletter {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 var(--page-gutter, 24px);
+  text-align: center;
+}
+
+.dsf-newsletter h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.dsf-newsletter p {
+  margin: 4px 0 14px;
+  font-size: 13px;
+  color: #c9c9d1;
+}
+
+.dsf-form {
+  display: flex;
+  align-items: center;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 4px;
+  border-radius: 40px;
+  background: #fff;
+}
+
+.dsf-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 18px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #222;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.dsf-form button {
+  padding: 12px 26px;
+  border: none;
+  border-radius: 40px;
+  background: #e63916;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.dsf-form button:hover {
+  background: #c92e0d;
+  transform: translateY(-1px);
+}
+
+
+
+.dsf-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--page-gutter, 24px);
+  box-sizing: border-box;
+}
+
+.dsf-footer h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #e63916;
+}
+
+
+
+.dsf-links {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 22px 0 16px;
+  align-items: start;
+}
+
+.dsf-links-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dsf-links-col li {
+  margin: 0 0 2px;
+  line-height: 1.2;
+}
+
+
+.dsf-links-col a {
+  display: inline-block;
+  margin-left: -12px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #8f8f9a;
+  font-size: 13px;
+  line-height: 1.2;
+  text-decoration: none;
+  transform: scale(1) translateZ(0);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
+}
+
+.dsf-links-col a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transform: scale(0.94) translateX(2px);
+}
+
+.dsf-links-col a:active {
+  transform: scale(0.9) translateX(2px);
+}
+
+
+
+.dsf-social-col {
+  padding-top: 26px;
+}
+
+.dsf-social {
+  display: flex;
+  gap: 10px;
+}
+
+.dsf-links-col .dsf-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-left: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 13px;
+  box-shadow: none;
+}
+
+.dsf-links-col .dsf-social a:hover {
+  background: #e63916;
+  box-shadow: none;
+  transform: scale(0.92);
+}
+
+
+
+.dsf-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px var(--page-gutter, 24px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #08080b;
+  font-size: 11.5px;
+  color: #8f8f9a;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1024px) {
+  .dsf-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dsf-social-col {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .dsf-curve,
+  .dsf-curve::after {
+    height: 40px;
+  }
+
+  .dsf-newsletter h2 {
+    font-size: 20px;
+  }
+
+  .dsf-newsletter p {
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+
+  .dsf-form button {
+    padding: 11px 18px;
+  }
+
+  .dsf-links {
+    gap: 14px 16px;
+    padding: 18px 0 12px;
+  }
+
+  .dsf-bottom {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+
+ 
+  .dsf-footer {
+    padding-bottom: 64px;
+  }
+}
+.dsf-newsletter{
+    user-select: none;
+    -webkit-user-select:none;
+}
+.dsf-links-col{
+    user-select:none;
+    -webkit-user-select:none;
+}

@@ -1,0 +1,40 @@
+.info-block {
+  border-top: 1px solid #ddd;
+  padding: 12px 0;
+}
+
+.info-block summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.info-block summary::-webkit-details-marker { display: none; }
+.info-block summary::after       { content: "⌄"; }
+.info-block[open] summary::after { content: "⌃"; }
+
+.info-block table {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.info-block th,
+.info-block td {
+  padding: 9px 6px;
+  border-bottom: 1px solid #e5e5e5;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.info-block th {
+  width: 40%;
+  color: #555;
+  font-weight: 700;
+}

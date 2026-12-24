@@ -1,0 +1,219 @@
+.sp-section {
+  width: 100%;
+  max-width: 1440px;
+  margin: 30px auto;
+  padding: 0 var(--page-gutter, 16px);
+  box-sizing: border-box;
+}
+
+.sp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* ===== Heading: image left + clip-path line ===== */
+.sp-head .sp-title {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding-bottom: 8px;
+  font-size: 22px;
+  font-weight: 800;
+  color: #14215a;
+}
+
+.sp-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #14215a, #3b23d6);
+  clip-path: polygon(0 75%, 100% 0, 100% 100%, 0 100%);
+}
+
+.similer-product-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+/* ===== Buttons ===== */
+.sp-arrows { display: flex; gap: 8px; }
+
+.sp-arrows button,
+.sp-icons button,
+.sp-cart {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+/* ===== Cards ===== */
+.sp-row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 4px 2px 12px;
+  scrollbar-width: none;
+}
+
+.sp-row::-webkit-scrollbar { display: none; }
+
+.sp-card {
+  flex: 0 0 270px;
+  padding: 10px;
+  border: 1px solid #eee;
+  border-radius: 16px;
+  background: #fff;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.sp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, .1);
+}
+
+.sp-img-box {
+  position: relative;
+  height: 260px;
+  border-radius: 12px;
+  background: #f7f4fa;
+}
+
+.sp-img-box > img {
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  object-fit: contain;
+  box-sizing: border-box;
+}
+
+.sp-icons {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sp-icons button.liked { color: #e11d48; }
+
+.sp-card h3 { margin: 10px 0 4px; font-size: 18px; color: #111; }
+.sp-card p  { margin: 0; font-size: 20px; font-weight: 700; color: #111; }
+
+/* ===== Price left, cart right ===== */
+.sp-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.sp-bottom .sp-cart {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: #ffd814;
+  font-size: 22px;
+  transition: transform .15s, background .25s;
+}
+
+.sp-bottom .sp-cart:active { transform: scale(.9); }
+
+.sp-bottom .sp-cart.added {
+  background: #16a34a;
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .sp-card    { flex-basis: 200px; }
+  .sp-img-box { height: 190px; }
+}
+
+
+/* ===== Chhota card ===== */
+.sp-row { gap: 14px; }
+
+.sp-card {
+  position: relative;
+  flex: 0 0 210px;
+  padding: 8px;
+  border-radius: 14px;
+}
+
+.sp-img-box { height: 180px; }
+.sp-img-box > img { padding: 10px; }
+
+.sp-card h3 { margin: 8px 0 2px; font-size: 15px; }
+.sp-card p  { font-size: 17px; }
+
+.sp-icons button {
+  width: 30px;
+  height: 30px;
+  font-size: 17px;
+}
+
+.sp-bottom .sp-cart {
+  width: 34px;
+  height: 34px;
+  font-size: 19px;
+}
+
+/* ===== Border par ghoomti golden strip ===== */
+@property --sp-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.sp-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;                 /* strip ki motai */
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--sp-angle),
+    transparent 0deg 270deg,
+    #b8860b 300deg,
+    #ffd700 330deg,
+    #fff3b0 345deg,
+    transparent 360deg
+  );
+
+  /* sirf border dikhe, andar ka hissa khali */
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+
+  pointer-events: none;
+  animation: sp-run 3s linear infinite;
+}
+
+@keyframes sp-run {
+  to { --sp-angle: 360deg; }
+}
+
+@media (max-width: 600px) {
+  .sp-card    { flex-basis: 165px; }
+  .sp-img-box { height: 140px; }
+}

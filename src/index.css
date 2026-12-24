@@ -1,5 +1,41 @@
 @import "tailwindcss";
 
+
+html,
+body {
+  overscroll-behavior: none;   
+}
+html{
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar{
+  scrollbar-width: none;
+}
+
+#root{
+  background: white;
+  
+  --page-gutter: 24px;
+  --topic-heading:1.8rem;
+  --topic-HlineHeight:1.5rem;
+  --topic-desc:1rem;
+  --topic-font:1.5rem;
+  --topic-lineHeight:1.5rem;
+  --topicc-font:1rem;
+  --topicc-lineHeight:1rem;
+  --desc-font:12px;
+  --desc-lineHeight:16px;
+  --product-font:14px;
+  --product-lineHeight:20px;
+  --title-font:18px;
+  --title-lineHeight:24px;
+  --product-heading:1.125rem;
+  --product-subHeading:1rem;
+  --product-subHeading:1.5rem;
+  --product-subHeading-desc:1rem;
+  --product-subHeading-desc-lineHeight:24px;
+
+}
 @keyframes floatSlow {
   0%, 100% {
     transform: translateY(0px) rotate(var(--rot, 0deg));
@@ -84,7 +120,7 @@
 .animate-pulse-soft {
   animation: pulseSoft 2.8s ease-in-out infinite;
 }
-/* Seamless Infinite X-Axis Scroll */
+
 @keyframes marquee-x {
   0% {
     transform: translateX(0%);

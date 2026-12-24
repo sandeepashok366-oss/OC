@@ -1,0 +1,86 @@
+.qty {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 50px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+}
+
+.qty button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #60a5fa, #2563eb);
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  transition: transform .15s, opacity .2s;
+}
+
+.qty button:active { transform: scale(.85); }
+.qty button:disabled { opacity: .35; cursor: not-allowed; }
+
+.qty-window {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  color: #111;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.qty-window span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qty-old { opacity: 0; }
+
+.up .qty-new   { animation: in-from-bottom .3s ease; }
+.up .qty-old   { animation: out-to-top .3s ease; }
+.down .qty-new { animation: in-from-top .3s ease; }
+.down .qty-old { animation: out-to-bottom .3s ease; }
+
+@keyframes in-from-bottom { from { transform: translateY(100%); } }
+@keyframes in-from-top    { from { transform: translateY(-100%); } }
+@keyframes out-to-top     { from { opacity: 1; } to { opacity: 1; transform: translateY(-100%); } }
+@keyframes out-to-bottom  { from { opacity: 1; } to { opacity: 1; transform: translateY(100%); } }
+
+
+/* chhota quantity, buttons ke neeche seedh mein */
+.qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.qty-row .qty {
+  width: 150px;          /* upar wale buttons jitna */
+  height: 42px;
+  box-sizing: border-box;
+  justify-content: space-between;
+  padding: 5px;
+}
+
+.qty-row .qty button {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 18px;
+}
+
+.qty-row .qty-window {
+  width: 32px;
+  height: 30px;
+  font-size: 17px;
+}

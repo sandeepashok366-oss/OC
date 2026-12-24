@@ -1,0 +1,481 @@
+/* =========================================
+   MAIN WRAPPER
+   ========================================= */
+
+.accordion-wrapper {
+  --hero-height: calc(100dvh - 130px);
+
+  width: 100%;
+  max-width: 1440px;
+  height: var(--hero-height);
+  margin: 0 auto;
+  padding: 6px 8px 10px;
+  background: white;
+  font-family: 'Arial', sans-serif;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+.accordion-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.accordion-main-title {
+  font-size: 36px;
+  font-weight: 800;
+  color: #111;
+  margin: 0 0 10px 0;
+}
+
+.accordion-subtitle {
+  font-size: 16px;
+  color: #666;
+  margin: 0;
+}
+
+/* =========================================
+   ACCORDION CONTAINER
+   ========================================= */
+
+.accordion-container {
+  display: flex;
+  gap: 10px;
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+}
+
+/* Individual Panel */
+.accordion-panel {
+  height: 100%;
+  flex: 1;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: flex 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hover Expansion  */
+.accordion-panel:hover {
+  flex: 2.5;
+}
+
+/* =========================================
+   IMAGE & OVERLAY
+   ========================================= */
+
+.accordion-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.accordion-panel:hover .accordion-img {
+  transform: scale(1.05);
+}
+
+/* Overlay */
+.accordion-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+  pointer-events: none;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.accordion-panel:hover .accordion-overlay {
+  opacity: 1;
+}
+
+/* =========================================
+   TEXT CONTENT
+   ========================================= */
+
+.accordion-content {
+  position: absolute;
+  top: 24px;
+  bottom: 56px; 
+  left: 24px;
+  right: 24px;
+  width: calc(100% - 48px);
+  color: white;
+  z-index: 3;
+  opacity: 1;
+  transform: none;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+
+.accordion-title {
+  font-size: clamp(20px, 2vw, 30px);
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.15;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+  width: 100%;
+}
+
+
+.accordion-title--top {
+  text-align: left;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+
+.accordion-panel:hover .accordion-title--top {
+  opacity: 0;
+}
+
+
+.accordion-title--bottom {
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+
+.accordion-bottom-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  opacity: 0;
+  transform: translateY(10px); 
+  transition:
+    opacity 0.4s ease 0.2s,
+    transform 0.4s ease 0.2s;
+}
+
+.accordion-panel:hover .accordion-bottom-content {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Tag */
+.accordion-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #f0c14b;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 6px;
+}
+
+/* Description */
+.accordion-desc {
+  font-size: var(--desc-font);
+  color: #e0e0e0;
+  margin: 0 0 14px 0; 
+  max-width: 400px;
+  line-height: var(--desc-lineHeight);
+  font-weight: 600;
+}
+
+/* Button */
+.accordion-btn {
+  background-color: white;
+  color: #111;
+  border: none;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 30px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.3s ease;
+}
+
+.accordion-btn:hover {
+  background-color: #f0c14b;
+}
+
+/* =========================================
+   VERTICAL TITLE
+   ========================================= */
+
+.vertical-title {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  color: white;
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.vertical-title span {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.accordion-panel:hover .vertical-title {
+  opacity: 0;
+}
+
+/* =========================================
+   PAGINATION DOTS - HIDDEN BY DEFAULT
+   ========================================= */
+
+.accordion-dots {
+  display: none;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+   ========================================= */
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .accordion-wrapper {
+    height: 540px;
+  }
+
+  .accordion-container {
+    gap: 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .accordion-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  .accordion-panel {
+    flex: 0 0 calc((100% - 10px) / 2);
+    scroll-snap-align: start;
+  }
+
+  .accordion-panel:hover {
+    flex: 0 0 70%;
+  }
+}
+
+/* =========================================
+   LARGE TABLET
+   ========================================= */
+
+@media (min-width: 1025px) and (max-width: 1376px) {
+  .accordion-wrapper {
+    height: 500px;
+  }
+
+  .accordion-container {
+    gap: 12px;
+    overflow: hidden;
+  }
+
+  .accordion-panel {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .accordion-panel:hover {
+    flex: 2.2 1 0;
+  }
+
+  .accordion-content {
+    bottom: 40px;
+  }
+
+  .accordion-desc {
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+   ========================================= */
+
+@media (max-width: 768px) {
+  .accordion-wrapper {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding: 6px 8px 6px;
+  }
+
+  .accordion-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    /* height: 210px; */
+    height: clamp(280px, 78vw, 380px); 
+    gap: 0;
+    padding: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .accordion-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  .accordion-panel {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 100%;
+    height: 100%;
+    border-radius: 14px;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .accordion-panel:hover {
+    flex: 0 0 100%;
+  }
+
+  .accordion-panel:hover .accordion-img {
+    transform: none;
+  }
+
+  .accordion-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Mobile Content - Static Flow */
+  .accordion-content {
+    position: absolute;
+    top: 25px;
+    bottom: 25px;
+    left: 18px;
+    right: 18px;
+    width: auto;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+
+    justify-content: flex-end;
+    gap: 20px;
+  }
+
+  
+  .accordion-title--top {
+    display: none;
+  }
+
+  
+  .accordion-bottom-content {
+    opacity: 1;
+    transform: none;
+  }
+
+  
+  .accordion-title--bottom {
+    text-align: left;
+    font-size: clamp(18px, 4.5vw, 22px);
+    margin: 0 0 8px 0;
+  }
+
+  .accordion-tag {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+  }
+
+  .accordion-desc {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+
+  .accordion-btn {
+    padding: 11px 24px;
+    font-size: 14px;
+    border-radius: 30px;
+  }
+
+  .vertical-title {
+    display: none;
+  }
+
+  
+  .accordion-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 28px;
+  }
+
+  .accordion-dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: none;
+    border-radius: 20px;
+    background: #c7c7c7;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .accordion-dot.active {
+    width: 22px;
+    height: 7px;
+    background: #e63916;
+  }
+}
+
+
+
+@media (min-width: 769px) {
+  .accordion-dots {
+    display: none;
+  }
+}
+
+@media (min-width: 1025px) {
+  .accordion-wrapper {
+    height: auto;
+    overflow: visible;
+  }
+
+  .accordion-container {
+    height: 500px;
+  }
+}
