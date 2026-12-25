@@ -4,6 +4,7 @@ import { Route, Routes } from "react-router-dom";
 
 import ProductDetails from "./productDetails/ProductDetails";
 import Home from "./Home/Home";
+import ProductCategories from "./ProductCategories/ProductCategories";
 
 function App() {
   return (
@@ -11,6 +12,8 @@ function App() {
     <Routes>
       <Route path="/" element={<Home/>}/>
       <Route path="/productdetails" element={<ProductDetails/>}  />
+      {/*  */}
+      {/* <Route path="/" element={<ProductCategories/>}/> */}
     </Routes>
    
   );

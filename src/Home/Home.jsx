@@ -21,6 +21,42 @@ import Toys from "../assets/Categories/Toy1.png";
 import { useNavigate } from 'react-router-dom'
 
 /* =========================================
+   SCROLL TO TOP BUTTON
+   ========================================= */
+const ScrollToTop = () => {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 300);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <button
+      type="button"
+      className={`scroll-top-btn ${visible ? "show" : ""}`}
+      aria-label="Scroll to top"
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 19V5" />
+        <path d="M5 12l7-7 7 7" />
+      </svg>
+    </button>
+  );
+};
+
+/* =========================================
    SERVICES (TRUST STRIP)
    ========================================= */
 
@@ -208,10 +244,6 @@ const Services = () => {
    CATEGORIES
    ========================================= */
 
-/* =========================================
-   CATEGORIES
-   ========================================= */
-
 // 
 const categoriesData = [
   { name: "Dress", img: Fashion },
@@ -285,64 +317,7 @@ const navigate = useNavigate();
 }
 
 
-// function Categories() {
-  
-//   const gridRef = useRef(null);
 
-//   useEffect(() => {
-//     const el = gridRef.current;
-//     const onWheel = (e) => {
-//       const max = el.scrollWidth - el.clientWidth;
-//       const canMove =
-//         (e.deltaY > 0 && el.scrollLeft < max - 1) ||
-//         (e.deltaY < 0 && el.scrollLeft > 0);
-//       if (canMove) {
-//         e.preventDefault();
-//         el.scrollLeft += e.deltaY;
-//       }
-//     };
-//     el.addEventListener("wheel", onWheel, { passive: false });
-//     return () => el.removeEventListener("wheel", onWheel);
-//   }, []);
-
-
-//   const moveCursor = (e) => {
-//     const card = e.currentTarget;
-//     const box = card.getBoundingClientRect();
-//     card.style.setProperty("--x", `${e.clientX - box.left}px`);
-//     card.style.setProperty("--y", `${e.clientY - box.top}px`);
-//   };
-
-//   return (
-//     <section className="catx-section" >
-//       <div className="catx-grid" ref={gridRef}>
-//         {categoriesData.map((item, i) => (
-//           <article className="catx-card" key={item.name} onMouseMove={moveCursor}>
-//             <div className="catx-notch">
-//               <button type="button" className="catx-arrow" aria-label={`Open ${item.name}`}>
-//                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-//                   <path d="M6 18L18 6M9 6h9v9" />
-//                 </svg>
-//               </button>
-//             </div>
-
-//             <img
-//               className="catx-img"
-//               src={item.img}
-//               alt={item.name}
-//               style={{ animationDelay: `${i * -0.8}s` }}
-//             />
-// <span className="catx-view" aria-hidden="true">View</span>
-//             <div className="catx-panel">
-//               <h3>{item.name}</h3>
-             
-//             </div>
-//           </article>
-//         ))}
-//       </div>
-//     </section>
-//   );
-// }
 /* =========================================
    HOME
    ========================================= */
@@ -367,6 +342,8 @@ function Home() {
         {/* footer */}
         <Footer/>
 
+        {/* scroll to top */}
+        <ScrollToTop />
     </div>
   )
 }

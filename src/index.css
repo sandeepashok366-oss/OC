@@ -272,3 +272,17 @@ html::-webkit-scrollbar{
     transition: none;
   }
 }
+
+
+:root {
+  /* Animation stability */
+  --smooth-duration: 0.3s;
+  --smooth-easing: ease;
+
+  /* Animation preferences */
+  --hover-lift: -4px;
+  --hover-scale: 1.04;
+}
+
+
+

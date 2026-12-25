@@ -41,7 +41,11 @@ function Footer() {
     
       <div className="dsf-curve" aria-hidden="true" />
 
-      
+      <div className="dsf-inner dsf-brand">
+  <a href="/" className="dsf-logo">
+    Demo<span>Shop</span>
+  </a>
+</div>
       <div className="dsf-newsletter">
         <h2>Subscribe to our newsletter</h2>
         <p>to stay up to date on all the latest news and offers from us</p>

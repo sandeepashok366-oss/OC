@@ -7,7 +7,7 @@
   border: none;
   border-radius: 18px;
   background: linear-gradient(180deg, #ffe45c, #ffb300);
-  box-shadow: 0 6px 0 #b97800;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   margin-bottom: 6px;
   color: #111;
   font-size: 20px;
@@ -16,14 +16,14 @@
   transition: background .3s, transform .15s;
 }
 
-.atc:active { transform: translateY(4px); box-shadow: 0 2px 0 #b97800; }
+.atc:active { transform: translateY(1px); }
 
 .atc.run .atc-label,
 .atc.done .atc-label { opacity: 0; }
 
 .atc.done {
   background: #16a34a;
-  box-shadow: 0 6px 0 #0f6b31;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
   color: #fff;
 }
 

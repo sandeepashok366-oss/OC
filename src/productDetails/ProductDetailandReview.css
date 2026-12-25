@@ -1,0 +1,382 @@
+.pdr-section {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 12px var(--page-gutter, 8px) 24px;
+  box-sizing: border-box;
+}
+
+.pdr-grid {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.pdr-details-col,
+.pdr-reviews-col {
+  min-width: 0;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.pdr-details-col { flex: 2; } /* 66.66% */
+.pdr-reviews-col { flex: 1; } /* 33.33% */
+
+/* Header */
+.pdr-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.pdr-brand-mark {
+  flex: 0 0 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: #1e3a5f;
+  color: #ffffff;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.pdr-eyebrow {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.pdr-heading {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.3;
+  color: #0f172a;
+}
+
+/* Authors */
+.pdr-authors-section { margin: 18px 0 22px; }
+
+.pdr-subheading {
+  margin: 0;
+  font-size: 16px;
+  color: #0f172a;
+}
+
+.pdr-author-row {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 18px 0;
+}
+
+.pdr-author-profile {
+  flex: 0 0 130px;
+  text-align: center;
+}
+
+.pdr-author-photo {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 8px;
+}
+
+.pdr-author-name {
+  margin: 0;
+  font-size: 14px;
+  color: #0f172a;
+}
+
+/* Books */
+.pdr-books-block {
+  flex: 1;
+  min-width: 0;
+}
+
+.pdr-books-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.pdr-books-heading {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f1111;
+}
+
+.pdr-see-more {
+  border: none;
+  background: none;
+  color: #2162a1;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.pdr-books-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pdr-book-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pdr-book-cover {
+  display: block;
+  flex-shrink: 0;
+  height: 140px;
+  width: auto;
+  border-radius: 6px;
+}
+
+.pdr-book-info { min-width: 0; }
+
+.pdr-book-title {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #0f172a;
+}
+
+.pdr-book-format {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* Reviews */
+.wRbtn {
+  border: none;
+  border-radius: 8px;
+  padding: 9px 22px;
+  background: #f67a05;
+  color: #fff;
+  font-size: large;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.pdr-reviews-heading {
+  margin: 14px 0 10px;
+  font-size: 15px;
+  color: #0f172a;
+}
+
+.pdr-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pdr-review-card {
+  padding: 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.pdr-review-top,
+.pdr-review-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pdr-review-author {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.pdr-review-stars {
+  font-size: 12px;
+  color: #c76b00;
+}
+
+.pdr-review-title {
+  margin: 4px 0;
+  font-size: 13.5px;
+  color: #0f172a;
+}
+
+.pdr-review-body {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.pdr-review-meta {
+  font-size: 11.5px;
+  color: #64748b;
+}
+
+.pdr-verified {
+  color: #0f766e;
+  font-weight: 600;
+}
+
+.pdr-load-btn {
+  align-self: flex-start;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 22px;
+  background: #f67a05;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Modal */
+.pdr-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.pdr-modal {
+  width: min(640px, 100%);
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.pdr-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.pdr-modal-head button {
+  border: none;
+  background: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.pdr-modal-body {
+  overflow-y: auto;
+  padding: 0 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pdr-modal-body .pdr-review-card { flex-shrink: 0; }
+
+/* Review form */
+.pdr-review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 14px;
+}
+
+.pdr-star-picker {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pdr-star-btn {
+  border: none;
+  background: #f8fafc;
+  color: #cbd5e1;
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.pdr-star-btn.is-selected {
+  color: #c76b00;
+  background: #fffbeb;
+}
+
+.pdr-star-value {
+  margin-left: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.pdr-input,
+.pdr-textarea {
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #0f172a;
+  background: #f8fafc;
+  box-sizing: border-box;
+}
+
+.pdr-textarea { resize: vertical; }
+
+.pdr-submit-btn {
+  align-self: flex-start;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #1e3a5f;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.pdr-submit-btn:hover { background: #0f172a; }
+
+.pdr-submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Tablet / mobile */
+@media (max-width: 900px) {
+  .pdr-grid {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pdr-details-col,
+  .pdr-reviews-col {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .pdr-author-row { gap: 14px; }
+  .pdr-author-profile { flex-basis: 80px; }
+  .pdr-author-photo { width: 70px; height: 70px; }
+  .pdr-books-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .pdr-book-cover { height: 100px; }
+}

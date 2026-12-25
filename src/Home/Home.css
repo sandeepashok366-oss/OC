@@ -768,7 +768,7 @@
   gap: 16px;
   overflow-x: auto;
   scrollbar-width: none;
-  padding: 44px 0 16px;   /* popout ke liye upar jagah */
+  padding: 44px 0 16px;   
   margin-top: -44px;
 }
 .catx-grid::-webkit-scrollbar { display: none; }
@@ -885,7 +885,11 @@
 }
 
 /* ---------- Hover / tap: 3D popout ---------- */
-.catx-card:hover,
+.catx-card:hover {
+  z-index: 5;
+  transform: translateY(-4px);
+  box-shadow: 0 16px 24px -12px rgba(59, 35, 214, 0.35);
+}
 .catx-card:focus-within,
 .catx-card:active {
   z-index: 5;
@@ -919,4 +923,81 @@
   .catx-card,
   .catx-img,
   .catx-card::after { transition: none; }
+}
+
+/* =========================================
+   SCROLL TO TOP BUTTON
+   ========================================= */
+.scroll-top-btn {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  z-index: 999;
+
+  width: 48px;
+  height: 48px;
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #143a5e; /* navy arrow, screenshot jaisa */
+
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.28);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  pointer-events: none;
+
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.25s ease;
+}
+
+.scroll-top-btn.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.scroll-top-btn:hover {
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.38);
+  transform: translateY(-2px);
+}
+
+.scroll-top-btn:active {
+  transform: translateY(0);
+}
+
+.scroll-top-btn svg {
+  width: 21px;
+  height: 21px;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .scroll-top-btn {
+    right: 14px;
+    bottom: 16px;
+    width: 42px;
+    height: 42px;
+  }
+  .scroll-top-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-top-btn {
+    transition: none;
+  }
 }
