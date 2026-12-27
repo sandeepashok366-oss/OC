@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 
 .pdr-section {
   max-width: 1440px;
@@ -6,7 +6,7 @@
   margin: 0 auto;
   padding: 20px var(--page-gutter, 12px) 32px;
   box-sizing: border-box;
-  font-family: 'Inter', sans-serif;
+
 }
 
 .pdr-grid {

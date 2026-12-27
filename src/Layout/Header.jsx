@@ -13,6 +13,7 @@ import {
 import { IoHome } from "react-icons/io5";
 import { FaShoppingCart, FaCartArrowDown } from "react-icons/fa";
 import "./Header.css";
+import AuthPage from "../RegisterPage/AuthPage";
 
 const fphNavLinks = [
   { name: "Category", href: "#category" },
@@ -39,6 +40,7 @@ export default function Header() {
   const [typedText, setTypedText] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("home");
+const [openAuthModel, setOpenAuthModel] = useState(false);
 
   const headerRef = useRef(null);
   const searchInputRef = useRef(null);
@@ -185,7 +187,7 @@ export default function Header() {
 
             <ul className="fph-actions">
               <li>
-                <button type="button" title="Profile" className="fph-action-btn">
+                <button type="button" title="Profile" className="fph-action-btn" onClick={()=>setOpenAuthModel(true)}>
                   <CgProfile />
                 </button>
               </li>
@@ -306,6 +308,10 @@ export default function Header() {
           <span>Cart</span>
         </button>
       </nav>
+
+      {openAuthModel && (
+        <AuthPage isModal onClose={()=>setOpenAuthModel(false)}/>
+      )}
     </>
   );
 }

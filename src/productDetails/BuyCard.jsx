@@ -30,14 +30,14 @@ export default function BuyCard({
 }) {
   const [quantity, setQuantity] = useState(1);
   const [wishlisted, setWishlisted] = useState(false);
-  const [cartStep, setCartStep] = useState(""); // "", "run", "done"
-  const [buyStep, setBuyStep] = useState(""); // "", "to-truck", ...
+  const [cartStep, setCartStep] = useState(""); 
+  const [buyStep, setBuyStep] = useState(""); 
   const cartTimers = useRef([]);
   const buyTimers = useRef([]);
   const orderQty = useRef(1);
   const buyCalled = useRef(false);
 
-  // component hatne par timers band karein
+  
   useEffect(
     () => () => {
       cartTimers.current.forEach(clearTimeout);
@@ -64,7 +64,7 @@ export default function BuyCard({
     buyTimers.current = [
       setTimeout(() => setBuyStep("to-truck drive"), 1000),
       setTimeout(() => setBuyStep("to-truck drive done"), 2400),
-      // animation poora dikhne ke baad onBuyNow chalega
+      
       setTimeout(() => {
         buyCalled.current = true;
         onBuyNow?.(orderQty.current);
@@ -72,7 +72,7 @@ export default function BuyCard({
     ];
   };
 
-  // Order button par click: pending onBuyNow turant chalao, phir reset
+  
   const handleBuyReset = () => {
     if (!buyCalled.current) {
       buyTimers.current.forEach(clearTimeout);
@@ -107,7 +107,7 @@ export default function BuyCard({
   
      return (
     <aside className="buy-card">
-      {/* 1. Price Section */}
+      
       <div className="buy-card__price-section">
         <div className="buy-card__price-row">
           <span className="buy-card__price">₹{price * quantity}</span>
@@ -123,15 +123,30 @@ export default function BuyCard({
           <span className={`buy-card__dot ${inStock ? "in-stock" : "out-stock"}`} />
           <span>{inStock ? "In Stock" : "Out of Stock"}</span>
         </div>
-        <p className="buy-card__seller">
-          Sold by <strong>{seller}</strong>
-          <BadgeCheck size={15} className="buy-card__verified-icon" />
+         <hr className="buy-card__divider" />
+        <div className="buy-card__delivery-section">
+        <div className="buy-card__location">
+          <MapPin size={16} className="buy-card__icon-muted" />
+          <span>
+            Deliver to <strong>{location}</strong> –{" "}
+            <button type="button" className="buy-card__update-btn">
+              Update
+            </button>
+          </span>
+        </div>
+
+        <p className="buy-card__free-delivery">
+          FREE Delivery by {deliveryDate}
         </p>
+        
+
+        
+      </div>
       </div>
 
       <hr className="buy-card__divider" />
 
-      {/* 3. Quantity Selector (In Stock ke neeche) */}
+     
       <div className="buy-card__quantity-row">
         <label className="buy-card__quantity-label">Quantity:</label>
         <div className="buy-card__stepper">
@@ -249,42 +264,10 @@ export default function BuyCard({
         </div>
       </div>
 
-      <hr className="buy-card__divider" />
+     
 
-      {/* 5. Delivery Info & Policies (neeche) */}
-      <div className="buy-card__delivery-section">
-        <div className="buy-card__location">
-          <MapPin size={16} className="buy-card__icon-muted" />
-          <span>
-            Deliver to <strong>{location}</strong> –{" "}
-            <button type="button" className="buy-card__update-btn">
-              Update
-            </button>
-          </span>
-        </div>
-
-        <p className="buy-card__free-delivery">
-          FREE Delivery by {deliveryDate}
-        </p>
-        <p className="buy-card__countdown">
-          Order within <span>{orderWithin}</span>
-        </p>
-
-        <ul className="buy-card__policies">
-          <li>
-            <RotateCcw size={15} className="buy-card__icon-muted" />
-            <span>7-Day Return Policy</span>
-          </li>
-          <li>
-            <Banknote size={15} className="buy-card__icon-muted" />
-            <span>Cash on Delivery Available</span>
-          </li>
-          <li>
-            <ShieldCheck size={15} className="buy-card__icon-muted" />
-            <span>Secure Transaction</span>
-          </li>
-        </ul>
-      </div>
+      
+     
     </aside>
   );
   

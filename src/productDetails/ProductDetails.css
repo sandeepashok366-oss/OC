@@ -1,12 +1,12 @@
 .product-details {
     width: 100%;
     max-width: 1440px;
-    margin: 25px auto 0;
+    margin: 20px auto 0;
     padding: 6px var(--page-gutter, 8px) 10px;
     display: flex;
     flex-direction: row;
     align-items: stretch;
-    gap: 0;
+    gap: 12px;
     box-sizing: border-box;
 }
 
@@ -21,29 +21,32 @@
 .product-details-trends {
     min-width: 0;
     min-height: 500px;
-    padding: 10px;
+    padding: 2px;
 }
 
 
 
 /* ---------- Section 1 ---------- */
 .product-details .product-details-img {
-    flex: 1.4;
+    flex: 1.2;
     display: flex;
     flex-direction: row;
     align-items: flex-start;
-    gap: 12px;
+    gap: 4px;
     background: white;
   
     color: #333;
 }
 
+/* .main {
+  padding-top: 90px; 
+} */
 .product-details .main-img {
     position: relative;
     flex: 1;
     min-width: 0;
     max-width: 460px;
-    margin: 0 0 0 -60px;
+    margin: 0 0 0 -80px;
 }
 
 .main-img-area {
@@ -53,6 +56,9 @@
     background: white;
     cursor: crosshair;
 }
+.main-img-area img {
+    object-position: calc(100% - 25px);  
+}
 
 .main-img-area img,
 .zoom-content img {
@@ -61,6 +67,7 @@
     object-fit: contain;
     display: block;
 }
+
 
 .zoom-lens {
     position: absolute;
@@ -132,11 +139,12 @@
     justify-content: flex-start;
     flex-shrink: 0;
     gap: 12px;
+    margin-left: 0px;
 }
 
 .thumbnails {
-    width: 60px;
-    height: 60px;
+    width: 40px;
+    height: 40px;
     flex-shrink: 0;
     padding: 3px;
     background: white;
@@ -173,7 +181,7 @@
 .image-click:hover { text-decoration: underline; }
 /* ---------- Section 2 ---------- */
 .product-details-title {
-    flex: 1.5;
+    flex: 2.1;
     background: white;
     color: black;
    
@@ -1115,6 +1123,19 @@
   border-radius: 12px;
   background: #fafafa;
 }
+.pd-rating-info {
+  flex: 1;
+  min-width: 0;
+}
+.pd-rating-head-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+.pd-rating-head-row h4 {
+  margin: 0;
+}
 
 .pd-rating-info h4 {
   margin: 0 0 4px;
@@ -1122,7 +1143,14 @@
   font-weight: 700;
   color: #0f172a;
 }
-
+.rating-img {
+  width: 72px;
+  height: 96px;
+  object-fit: contain;
+  border-radius: 8px;
+  flex-shrink: 0;
+  background: #fff;
+}
 .pd-rating-info p {
   margin: 0;
   font-size: 13px;
@@ -1158,4 +1186,45 @@
 
 .product-details .pd-acc .pd-acc-btn[aria-expanded="true"] {
   color: #081360;
+}
+
+
+/* ===== Main image: har photo ke liye same frame + sahi lens ===== */
+.product-details {
+    --frame-ratio: 2 / 3;   /* width / height (book cover shape) */
+}
+
+.product-details .main-img {
+    margin: 0 auto;         /* -80px wala margin hataya */
+}
+
+.product-details .main-img-area {
+    aspect-ratio: var(--frame-ratio);
+    min-height: 0;
+    overflow: hidden;
+}
+
+/*  */
+.product-details .main-img-area img {
+    position: absolute;
+    inset: 0;
+}
+
+/*  */
+.product-details .main-img-area img,
+.product-details .zoom-content img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.product-details .zoom-box {
+    aspect-ratio: var(--frame-ratio);
+}
+
+.pd-rating-emoji {
+  font-size: 80px;      
+  line-height: 1;
+  flex-shrink: 0;
 }

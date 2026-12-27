@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 .fph-header,
 .fph-header * {
@@ -21,7 +20,8 @@
   margin: 0;
   background: #0F172A;
   pointer-events: none;
-  font-family: 'Inter', sans-serif;
+ 
+  
 }
 
 .fph-header--scrolled {
@@ -35,7 +35,7 @@
 .fph-pill {
   pointer-events: auto;
   position: relative;
-  overflow: visible; /* menu panel clip na ho */
+  overflow: visible; 
 
   display: flex;
   align-items: center;
@@ -676,7 +676,7 @@
     background: #ffffff;
     border-top: 1px solid rgba(20, 40, 75, 0.1);
     box-shadow: 0 -4px 16px rgba(20, 40, 75, 0.08);
-    font-family: 'Inter', sans-serif;
+   
   }
 
   .fph-bottom-tab {
@@ -690,7 +690,7 @@
     border: none;
     border-radius: 12px;
     color: #475569;
-    font-family: inherit;
+   
     font-size: 10.5px;
     font-weight: 600;
     cursor: pointer;

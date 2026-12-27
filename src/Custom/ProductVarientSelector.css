@@ -1,0 +1,241 @@
+
+.pvs-container {
+  width: 100%;
+  margin: 20px 0;
+  font-family: inherit;
+  color: #172033;
+}
+
+.pvs-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 13px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pvs-selected {
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pvs-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pvs-option {
+  min-width: 58px;
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 1px solid #d6dce7;
+  border-radius: 9px;
+  background: #fff;
+  color: #273449;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pvs-option:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.pvs-option.active {
+  border: 2px solid #2563eb;
+  background: #eff6ff;
+  color: #1d4ed8;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+}
+
+.pvs-chart-btn {
+  width: 100%;
+  margin-top: 15px;
+  padding: 10px 0;
+  display: flex;
+  justify-content: space-between;
+  border: none;
+  border-bottom: 1px solid #e2e8f0;
+  background: transparent;
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pvs-chart {
+  margin-top: 12px;
+  padding: 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+  overflow-x: auto;
+}
+
+.pvs-chart h4 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: #172554;
+}
+
+.pvs-chart table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.pvs-chart th,
+.pvs-chart td {
+  padding: 11px 12px;
+  text-align: left;
+  border: 1px solid #e2e8f0;
+}
+
+.pvs-chart th {
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-weight: 700;
+}
+
+.pvs-chart td {
+  color: #475569;
+}
+
+@media (max-width: 600px) {
+  .pvs-options {
+    gap: 8px;
+  }
+
+  .pvs-option {
+    min-width: 48px;
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+
+  .pvs-heading {
+    font-size: 14px;
+  }
+}
+
+
+
+
+/* ---------- MODAL / POPUP ---------- */
+.pvs-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+  animation: pvsFadeIn 0.2s ease;
+}
+
+.pvs-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  animation: pvsSlideUp 0.25s ease;
+}
+
+.pvs-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.pvs-modal-header h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #172554;
+}
+
+.pvs-modal-close {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  line-height: 1;
+  color: #475569;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pvs-modal-close:hover {
+  background: #f1f5f9;
+  color: #172554;
+}
+
+.pvs-modal-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+@keyframes pvsFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pvsSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+.pvs-chart {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+  overflow-x: auto;
+  padding: 10px;
+}
+
+.pvs-chart table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.pvs-chart th,
+.pvs-chart td {
+  padding: 10px 12px;
+  text-align: left;
+  border: 1px solid #e2e8f0;
+}
+
+.pvs-chart th {
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-weight: 700;
+}
+
+.pvs-chart td {
+  color: #475569;
+}
+
+.view-chart-heading{
+  color: black;
+}

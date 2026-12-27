@@ -503,7 +503,7 @@ function ProductDetailandReview() {
                               htmlFor="pdr-upload-input"
                               className="pdr-upload-label"
                             >
-                              + Add image
+                              + Add image and Video
                             </label>
                             <input
                               ref={fileInputRef}

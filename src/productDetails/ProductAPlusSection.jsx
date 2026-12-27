@@ -18,7 +18,7 @@ const RATING_BREAKDOWN = [
   { key: 'crying', label: 'Crying', emoji: '😢', percent: 38, ringColor: 'rgba(129, 140, 248, 0.35)' },
 ];
 
-const VIDEO_SRC = ''; // apna video URL ya import yahan dalein
+const VIDEO_SRC = ''; 
 
 function ProductAPlusSection() {
   const [showRatingPanel, setShowRatingPanel] = useState(true);
@@ -26,7 +26,7 @@ function ProductAPlusSection() {
   return (
     <section className="aplus-wrapper">
       <div className="aplus-grid">
-        {/* Left: 66.66% Enhanced Brand Content */}
+        
         <div className="aplus-banners-col">
           {ENHANCED_BANNERS.map((banner, index) => (
             <div key={index} className="aplus-banner-card">
@@ -35,7 +35,7 @@ function ProductAPlusSection() {
           ))}
         </div>
 
-        {/* Right: 33.33% Sticky — 1st ke bagal Video, 2nd ke bagal Rating; 3rd aate hi saath upar scroll */}
+        
         <div className="aplus-sidebar-col">
           <div className="aplus-sticky-stack">
             <div className="aplus-side-slot aplus-side-slot--video">

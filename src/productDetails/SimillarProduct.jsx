@@ -18,6 +18,7 @@ import {
   IoCheckmark,
 } from "react-icons/io5";
 import similerProduct from "../assets/SimilerProduct1.png";
+import HeartButton from "../Custom/HeartButton";
 
 const ProductData = [
   { name: "Toys", image: Toys, price: 2100 },
@@ -55,10 +56,10 @@ function SimillarProduct() {
         await navigator.share({ title: name, url });
       } else {
         await navigator.clipboard.writeText(url);
-        alert("Link copy ho gaya");
+        alert("Link share");
       }
     } catch {
-      // user ne share cancel kiya
+      
     }
   };
 
@@ -93,7 +94,7 @@ function SimillarProduct() {
                   onClick={() => toggleLike(p.name)}
                   aria-label={`Wishlist ${p.name}`}
                 >
-                  {liked[p.name] ? <IoHeart /> : <CiHeart />}
+                  {liked[p.name] ? <IoHeart /> : <HeartButton/>}
                 </button>
                 <button type="button" onClick={() => share(p.name)} aria-label={`Share ${p.name}`}>
                   <IoShareOutline />

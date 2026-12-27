@@ -5,7 +5,7 @@ import novel3 from '../assets/novels/novel3.webp';
 import novel4 from '../assets/novels/novel4.jpg';
 import './productDetails.css';
 
-import ProductActions from './ProductActions';
+
 import Header from '../Layout/Header';
 import SimillarProduct from './SimillarProduct';
 import ImageModal from './ImageModal';
@@ -16,6 +16,9 @@ import ProductAPlusSection from './ProductAPlusSection';
 import ProductDetailandReview from './ProductDetailandReview';
 import Footer from '../Layout/Footer';
 import BuyCard from './BuyCard';
+import SecondSectionProductDetails from './SecondSectionProductDetails';
+import ProductVariantSelector from '../Custom/ProductVarientSelector';
+import HeartButton from '../Custom/HeartButton';
 
 /* Scroll to top button */
 const ScrollToTop = () => {
@@ -153,13 +156,19 @@ function Accordion({ title, defaultOpen = false, children }) {
 }
 
 function ProductDetails() {
-  const [activeImage, setActiveImage] = useState(product.images[0]);
+  const [activeImage, setActiveImage] = useState(product.images[1]);
   const [cumActive] = useState(communityimg[0]);
   const [quantity, setQuantity] = useState(1);
   const [lens, setLens] = useState(null);
   const [showFullDesc, setShowFullDesc] = useState(false);
   const [showRatingBreakdown, setShowRatingBreakdown] = useState(false);
   const [showModal, setShowModal] = useState(false);
+
+ const [selectVarient,setSelectVarient]=useState("");
+
+ 
+
+
 
   const isLongDesc = product.description.length > DESC_LIMIT;
   const visibleDesc =
@@ -221,9 +230,8 @@ function ProductDetails() {
 
             <div className="img-icons">
               <span title="Wishlist">
-                <svg viewBox="0 0 24 24">
-                  <path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z" />
-                </svg>
+               
+                <HeartButton/>
               </span>
               <span title="Share">
                 <svg viewBox="0 0 24 24">
@@ -265,7 +273,8 @@ function ProductDetails() {
 
         {showModal && (
           <ImageModal
-            images={product.images}
+            // images={product.images}
+            images={product.images.includes(activeImage) ? product.images : [activeImage, ...product.images]}
             activeImage={activeImage}
             onSelect={setActiveImage}
             title={product.title}
@@ -340,7 +349,14 @@ function ProductDetails() {
             M.R.P.: <del>₹{product.mrp}</del>
           </p>
 
-          <hr />
+
+       <SecondSectionProductDetails onImageChange = {(image)=>setActiveImage(image)}/>
+          
+          
+          <ProductVariantSelector category="shoes" onVariantChange={setSelectVarient}/>
+          
+          
+        
           <Accordion title="Top highlights" defaultOpen>
             <InfoTable rows={highlights} />
           </Accordion>
@@ -383,23 +399,40 @@ function ProductDetails() {
 
           <hr />
 
-          {/* Rating hamesha visible */}
-          <div className="pd-rating-accordion">
-            <div className="pd-rating-summary">
-              <div className="pd-rating-info">
-                <h4>Top Rating</h4>
-                <p>4.2 out of 5 · Based on customer reviews</p>
-              </div>
+    <div className="pd-rating-accordion">
+  <div className="pd-rating-summary">
 
-              <div className="pd-rating-side-stars" aria-label="5 out of 5 stars">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <svg key={i} viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9L12 2.6z" />
-                  </svg>
-                ))}
-              </div>
-            </div>
-          </div>
+    {/* Left: book image */}
+    <img
+      src={product.images[0]}
+      alt="product review"
+      className="rating-img"
+    />
+
+    {/* Middle: Top Rating + paragraph */}
+    <div className="pd-rating-info">
+      <div className="pd-rating-head-row">
+        <h4>Top Rating</h4>
+
+        <div className="pd-rating-side-stars" aria-label="5 out of 5 stars">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <svg key={i} viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9L12 2.6z" />
+            </svg>
+          ))}
+        </div>
+      </div>
+
+      <p>4.2 out of 5 · Based on customer reviews</p>
+    </div>
+
+    {/* Right: emoji */}
+    <span className="pd-rating-emoji" role="img" aria-label="Happy">
+      😄
+    </span>
+
+  </div>
+</div>
         </section>
 
         <section className="product-details-trends">

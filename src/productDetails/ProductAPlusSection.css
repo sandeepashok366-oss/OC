@@ -8,7 +8,7 @@
 
 .aplus-grid {
   display: flex;
-  align-items: flex-start; /* sticky ke liye zaroori */
+  align-items: flex-start; 
   gap: 8px;
 }
 
@@ -65,7 +65,7 @@
 
 .aplus-side-slot {
   width: 100%;
-  height: 356px; /* 1st & 2nd banner ke barabar height */
+  height: 356px; 
   display: flex;
   align-items: stretch;
   justify-content: center;
