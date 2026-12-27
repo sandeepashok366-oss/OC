@@ -280,7 +280,7 @@
 
 .dsf-logo {
   position: absolute;
-  top: 0;
+  top: 70px;
   left: var(--page-gutter, 24px); /* "Shop Categories" ke saath align */
   font-size: 28px;
   font-weight: 800;

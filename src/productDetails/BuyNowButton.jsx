@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./BuyNowButton.css";
 
-export default function BuyNowButton() {
+export default function BuyNowButton({ onBuy }) {
   const [step, setStep] = useState("");
   const timers = useRef([]);
 
@@ -17,6 +17,9 @@ export default function BuyNowButton() {
       setTimeout(() => setStep("to-truck drive"), 1000),
       // 3. Phir Order button tick ke saath
       setTimeout(() => setStep("to-truck drive done"), 2400),
+
+      
+      setTimeout(() => onBuy?.(), 3400),
     ];
   };
 

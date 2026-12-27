@@ -6,11 +6,12 @@ import winter from '../assets/Winter.png';
 import Tech from '../assets/Tech.png';
 import Feast from '../assets/Feast.png';
 import SkinCare from '../assets/SkinCare.png';
+import { useNavigate } from 'react-router-dom';
 
 function HeroSection() {
   const wrapperRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
-
+const navigate = useNavigate();
   const cardsData = [
     {
       id: 2,
@@ -149,7 +150,7 @@ function HeroSection() {
             key={card.id}
             onMouseEnter={() => handleCardEnter(card.bg)}
           >
-            <img src={card.image} alt={card.title} className="accordion-img" />
+            <img src={card.image} alt={card.title} className="accordion-img" onClick={()=>navigate("/productdetails")} />
 
             <div className="accordion-overlay"></div>
 

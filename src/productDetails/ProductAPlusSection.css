@@ -21,7 +21,7 @@
   gap: 8px;
 } */
  .aplus-banners-col {
-  flex: 2;
+  flex: 3.4;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -57,7 +57,7 @@
 
 .aplus-sticky-stack {
   position: sticky;
-  top: 76px; /* navbar height ke hisab se adjust karein */
+  top: 76px; /* */
   display: flex;
   flex-direction: column;
   gap: 8px;

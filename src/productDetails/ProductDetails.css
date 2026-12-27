@@ -270,8 +270,17 @@
     transform: translateY(-50%);
 }
 
-.product-details .pd-acc .pd-acc-body {
+/* .product-details .pd-acc .pd-acc-body {
     padding-top: 8px;
+} */
+
+.product-details .pd-acc .pd-acc-body {
+    margin-top: 10px;
+    padding: 14px 16px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
 }
 
 .pd-table {
@@ -869,8 +878,8 @@
 @media (min-width: 901px) {
     .product-details .product-details-trends {
         position: sticky;
-        bottom: 20px;            /* top: min(80px, calc(100vh - 890px)) ki jagah */
-        align-self: flex-end;    /* column ke bottom tak naturally scroll ho */
+        bottom: 20px;            
+        align-self: flex-end;    
         max-height: none;
         overflow: visible;
     }

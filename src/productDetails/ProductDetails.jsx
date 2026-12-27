@@ -51,17 +51,6 @@ const ScrollToTop = () => {
   );
 };
 
-/* Customer review data */
-const review = {
-  name: "Sandeep Yadav",
-  initials: "SY",
-  date: "Verified Purchase · 2 weeks ago",
-  rating: 5,
-  text: "",
-};
-
-
-
 const communityimg = [comm1];
 
 const product = {
@@ -143,7 +132,7 @@ function InfoTable({ rows }) {
 
 function Accordion({ title, defaultOpen = false, children }) {
   const [open, setOpen] = useState(defaultOpen);
-const [activeTopic , setActiveTopic] = useState(false);
+
   return (
     <div className="pd-acc">
       <h2 className="pd-acc-title">
@@ -165,13 +154,13 @@ const [activeTopic , setActiveTopic] = useState(false);
 
 function ProductDetails() {
   const [activeImage, setActiveImage] = useState(product.images[0]);
-  const [cumActive, setCumActive] = useState(communityimg[0]);
+  const [cumActive] = useState(communityimg[0]);
   const [quantity, setQuantity] = useState(1);
   const [lens, setLens] = useState(null);
   const [showFullDesc, setShowFullDesc] = useState(false);
   const [showRatingBreakdown, setShowRatingBreakdown] = useState(false);
   const [showModal, setShowModal] = useState(false);
- 
+
   const isLongDesc = product.description.length > DESC_LIMIT;
   const visibleDesc =
     showFullDesc || !isLongDesc
@@ -195,7 +184,6 @@ function ProductDetails() {
       <div className="product-details">
         <section className="product-details-img">
           <div className="main-img">
-            {/* Image zoom area */}
             <div
               className="main-img-area"
               onMouseMove={handleMouseMove}
@@ -220,7 +208,6 @@ function ProductDetails() {
               )}
             </div>
 
-            {/* Full view button */}
             <button
               type="button"
               className="image-click"
@@ -286,6 +273,7 @@ function ProductDetails() {
           />
         )}
 
+        {/* ================= SECOND SECTION ================= */}
         <section className="product-details-title">
           <h1>{product.title}</h1>
 
@@ -358,7 +346,7 @@ function ProductDetails() {
           </Accordion>
 
           <hr />
-          <Accordion title="Description" defaultOpen>
+          <Accordion title="Description">
             <p className="desc-text">
               {visibleDesc}
               {!showFullDesc && isLongDesc && '... '}
@@ -384,36 +372,34 @@ function ProductDetails() {
           </Accordion>
 
           <hr />
-          <Accordion title="Features & Specs" defaultOpen>
+          <Accordion title="Features & Specs">
             <InfoTable rows={features} />
           </Accordion>
 
           <hr />
-          <Accordion title="Item details" defaultOpen>
+          <Accordion title="Item details">
             <InfoTable rows={itemDetails} />
           </Accordion>
 
           <hr />
-          <Accordion title="Rating" defaultOpen={false}>
-            <div className="pd-rating-accordion">
-              <div className="pd-rating-summary">
-                <div className="pd-rating-info">
-                  <h4>Top Rating</h4>
-                  <p>4.2 out of 5 · Based on customer reviews</p>
-                </div>
 
-                <div className="pd-rating-side-stars" aria-label="5 out of 5 stars">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <svg key={i} viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9L12 2.6z" />
-                    </svg>
-                  ))}
-                </div>
+          {/* Rating hamesha visible */}
+          <div className="pd-rating-accordion">
+            <div className="pd-rating-summary">
+              <div className="pd-rating-info">
+                <h4>Top Rating</h4>
+                <p>4.2 out of 5 · Based on customer reviews</p>
               </div>
 
-              
+              <div className="pd-rating-side-stars" aria-label="5 out of 5 stars">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <svg key={i} viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9L12 2.6z" />
+                  </svg>
+                ))}
+              </div>
             </div>
-          </Accordion>
+          </div>
         </section>
 
         <section className="product-details-trends">
@@ -426,30 +412,17 @@ function ProductDetails() {
             </div>
           </div>
 
-          {/* <div className="buy-card">
-            <p className="price">₹{product.price * quantity}</p>
-            <ProductActions
-              image={activeImage}
-              quantity={quantity}
-              onQuantityChange={setQuantity}
-            />
-          </div> */}
-
           <div>
-            <BuyCard/>
+            <BuyCard />
           </div>
         </section>
       </div>
 
-    
-
-
       <SimillarProduct />
       <ProductAPlusSection />
-      <ProductDetailandReview/>
-      {/* Scroll to top button */}
+      <ProductDetailandReview />
       <ScrollToTop />
-      <Footer/>
+      <Footer />
     </>
   );
 }

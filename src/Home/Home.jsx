@@ -279,13 +279,12 @@ const navigate = useNavigate();
   return (
     <section className="catx-section">
       <div className="catx-head">
-    <img src={CatIcon} alt="" />
-    <h2 onClick={()=>navigate("/productdetails")}>Shop by Products</h2>
+    <img src={CatIcon} alt=""  />
+    <h2 onClick={()=>navigate("/product-categories")}>Shop by Products</h2>
   </div>
       
     
-       
-      <div className="catx-grid" ref={gridRef}>
+    <div className="catx-grid" ref={gridRef}>
         {categoriesData.map((item, i) => (
           <article className="catx-card" key={item.name}>
             <div className="catx-notch">
@@ -301,7 +300,7 @@ const navigate = useNavigate();
               src={item.img}
               alt={item.name}
               draggable={false}
-            
+             onClick={()=>navigate("/product-categories")}
             />
 
             <div className="catx-panel">

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import "./AddToCartButton.css";
 
-export default function AddToCartButton({ image, quantity = 1 }) {
-  const [step, setStep] = useState(""); // "", "run", "done"
+export default function AddToCartButton({ image, quantity = 1, onAdd }) {
+  const [step, setStep] = useState(""); 
   const timers = useRef([]);
 
   // component hatne par timers band karein
@@ -10,7 +10,9 @@ export default function AddToCartButton({ image, quantity = 1 }) {
 
   const handleAdd = () => {
     if (step) return;
+    onAdd?.(quantity);
     setStep("run");
+    
     timers.current = [
       setTimeout(() => setStep("done"), 2400),
       setTimeout(() => setStep(""), 4400),
@@ -23,7 +25,9 @@ export default function AddToCartButton({ image, quantity = 1 }) {
 
       {step === "run" && (
         <span className="atc-mover" aria-hidden="true">
-          <img className="atc-item" src={image} alt="" />
+          {/* <img className="atc-item" src={image} alt="" /> */}
+
+                    {image && <img className="atc-item" src={image} alt="" />}
           <svg className="atc-cart" viewBox="0 0 48 40">
             <path d="M2 4h7l3 6" fill="none" stroke="#111" strokeWidth="3" strokeLinecap="round" />
             <path d="M11 10h34l-5 18H17z" fill="#fff" stroke="#111" strokeWidth="3" strokeLinejoin="round" />
