@@ -1,0 +1,860 @@
+
+/* =========================================
+   ADD TO CART - MAIN LAYOUT
+========================================= */
+
+.atc-page {
+  width: 100%;
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 25px 12px 40px;
+  box-sizing: border-box;
+  
+  color: #101b46;
+  background: #f5f7fc;
+}
+
+/* =========================================
+   CART HEADING
+========================================= */
+
+.atc-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.atc-heading-icon {
+  width: 65px;
+  height: 65px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27px;
+  box-shadow: 0 7px 20px rgba(30, 58, 138, 0.2);
+}
+
+.atc-heading h1 {
+  font-size: 29px;
+  font-weight: 800;
+  margin: 0 0 5px;
+  color: #14225a;
+}
+
+.atc-heading p {
+  font-size: 14px;
+  color: #647197;
+  margin: 0;
+}
+
+/* =========================================
+   MAIN TWO COLUMN LAYOUT
+========================================= */
+
+.atc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 22px;
+  align-items: start;
+}
+
+/* =========================================
+   PRODUCT SECTION
+========================================= */
+
+.atc-products-section {
+  background: #ffffff;
+  border: 1px solid #e6eafa;
+  border-radius: 18px;
+  padding: 18px 22px;
+  box-shadow: 0 5px 22px rgba(30, 58, 138, 0.06);
+  min-width: 0;
+}
+
+.atc-products-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #e8ecf7;
+}
+
+.atc-select-all {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.atc-select-all input,
+.atc-product-check input {
+  width: 19px;
+  height: 19px;
+  accent-color: #1e3a8a;
+  cursor: pointer;
+}
+
+.atc-clear-btn {
+  border: none;
+  background: transparent;
+  color: #dc3545;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.atc-clear-btn:hover {
+  color: #a80016;
+}
+
+/* =========================================
+   PRODUCT CARD
+========================================= */
+
+.atc-product-list {
+  width: 100%;
+}
+
+.atc-product-card {
+  display: grid;
+  grid-template-columns: 25px 125px minmax(130px, 1fr) 100px 125px 100px 42px;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 0;
+  border-bottom: 1px solid #e9edf7;
+  transition: background 0.2s ease;
+}
+
+.atc-product-card:hover {
+  background: #fafbff;
+}
+
+.atc-product-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.atc-product-image {
+  height: 118px;
+  border-radius: 13px;
+  background: #f0f3fc;
+  position: relative;
+  overflow: hidden;
+}
+
+.atc-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 7px;
+  box-sizing: border-box;
+  transition: transform 0.3s ease;
+}
+
+.atc-product-card:hover .atc-product-image img {
+  transform: scale(1.06);
+}
+
+.atc-product-image span {
+  position: absolute;
+  bottom: 7px;
+  left: 7px;
+  background: #f97316;
+  color: white;
+  padding: 4px 7px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.atc-product-info h3 {
+  font-size: 15px;
+  font-weight: 750;
+  color: #14225a;
+  margin: 0 0 6px;
+}
+
+.atc-product-info p {
+  color: #647197;
+  font-size: 12px;
+  margin: 0 0 10px;
+}
+
+.atc-stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #15803d;
+  background: #e5f8ec;
+  border-radius: 20px;
+  padding: 5px 9px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.atc-product-pricing {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.atc-product-pricing strong {
+  font-size: 16px;
+  color: #101b46;
+}
+
+.atc-product-pricing del {
+  font-size: 12px;
+  color: #929bb3;
+}
+
+.atc-discount {
+  width: fit-content;
+  background: #fff0e6;
+  color: #f97316;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 7px;
+  border-radius: 5px;
+}
+
+.atc-mobile-price,
+.atc-mobile-actions {
+  display: none;
+}
+
+/* =========================================
+   QUANTITY CONTROL
+========================================= */
+
+.atc-quantity {
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border: 1px solid #dbe3f7;
+  border-radius: 25px;
+  background: white;
+  box-shadow: 0 2px 7px rgba(30, 58, 138, 0.04);
+}
+
+.atc-quantity button {
+  width: 30px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: #1e3a8a;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.atc-quantity button:hover {
+  color: #f97316;
+}
+
+.atc-quantity span {
+  font-size: 14px;
+  font-weight: 700;
+  min-width: 16px;
+  text-align: center;
+}
+
+.atc-item-total {
+  font-size: 15px;
+  font-weight: 800;
+  color: #101b46;
+  white-space: nowrap;
+}
+
+/* =========================================
+   PRODUCT ACTIONS
+========================================= */
+
+.atc-product-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.atc-product-actions button {
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 50%;
+  background: #f0f3fc;
+  color: #1e3a8a;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.atc-product-actions button:hover {
+  background: #fff0e6;
+  color: #f97316;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   PRODUCT FOOTER
+========================================= */
+
+.atc-products-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 18px;
+}
+
+.atc-continue {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: none;
+  background: transparent;
+  color: #1e3a8a;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.atc-continue:hover {
+  color: #f97316;
+}
+
+.atc-products-footer span {
+  color: #8992aa;
+  font-size: 12px;
+}
+
+/* =========================================
+   ORDER SUMMARY - STICKY
+========================================= */
+
+.atc-summary {
+  position: sticky;
+  top: 95px;
+  background: white;
+  border: 1px solid #e2e9fa;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(30, 58, 138, 0.09);
+}
+
+.atc-summary-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 20px;
+  background: linear-gradient(120deg, #142d75, #2563eb);
+  color: white;
+}
+
+.atc-summary-heading svg {
+  font-size: 22px;
+  color: #ff963d;
+}
+
+.atc-summary-heading h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.atc-summary-body {
+  padding: 22px 20px;
+}
+
+.atc-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 17px;
+  gap: 10px;
+  font-size: 13px;
+  color: #4d5878;
+}
+
+.atc-summary-row strong {
+  color: #101b46;
+  font-size: 14px;
+}
+
+.atc-saving strong,
+.atc-free {
+  color: #159447 !important;
+}
+
+.atc-summary-divider {
+  height: 1px;
+  background: #e8ecf6;
+  margin: 20px 0;
+}
+
+.atc-total-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.atc-total-row span {
+  font-size: 16px;
+  font-weight: 800;
+  color: #14225a;
+}
+
+.atc-total-row strong {
+  font-size: 24px;
+  color: #f97316;
+  font-weight: 850;
+}
+
+/* =========================================
+   COUPON SECTION
+========================================= */
+
+.atc-coupon {
+  padding: 15px;
+  border: 1px solid #dce5fa;
+  background: #f4f7ff;
+  border-radius: 13px;
+  margin-bottom: 18px;
+}
+
+.atc-coupon h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  color: #1e3a8a;
+  margin: 0 0 13px;
+}
+
+.atc-coupon h3 svg {
+  color: #f97316;
+}
+
+.atc-coupon-input {
+  display: flex;
+  gap: 7px;
+}
+
+.atc-coupon-input input {
+  width: 100%;
+  min-width: 0;
+  height: 43px;
+  border: 1px solid #d5def4;
+  border-radius: 9px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  outline: none;
+  font-size: 12px;
+  color: #14225a;
+  background: white;
+}
+
+.atc-coupon-input input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+.atc-coupon-input button {
+  border: none;
+  border-radius: 9px;
+  background: #1e3a8a;
+  color: white;
+  padding: 0 15px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.atc-coupon-input button:hover {
+  background: #2563eb;
+}
+
+.atc-coupon small {
+  display: block;
+  margin-top: 9px;
+  color: #8992aa;
+  font-size: 10px;
+}
+
+.atc-coupon-success,
+.atc-coupon-error {
+  font-size: 11px;
+  font-weight: 600;
+  margin: 9px 0 0;
+}
+
+.atc-coupon-success {
+  color: #15803d;
+}
+
+.atc-coupon-error {
+  color: #dc2626;
+}
+
+.atc-coupon-saving {
+  font-size: 12px;
+}
+
+/* =========================================
+   CHECKOUT BUTTON
+========================================= */
+
+.atc-checkout {
+  width: 100%;
+  min-height: 53px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(120deg, #f97316, #fb923c);
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(249, 115, 22, 0.2);
+  transition: all 0.25s ease;
+}
+
+.atc-checkout:hover:not(:disabled) {
+  background: linear-gradient(120deg, #ea580c, #f97316);
+  transform: translateY(-2px);
+  box-shadow: 0 9px 20px rgba(249, 115, 22, 0.28);
+}
+
+.atc-checkout:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.atc-secure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 15px;
+  color: #647197;
+  font-size: 11px;
+}
+
+.atc-secure svg {
+  color: #159447;
+}
+
+/* =========================================
+   EMPTY CART
+========================================= */
+
+.atc-empty {
+  text-align: center;
+  padding: 55px 15px;
+  color: #647197;
+}
+
+.atc-empty > svg {
+  font-size: 45px;
+  color: #9ba9cc;
+}
+
+.atc-empty h2 {
+  font-size: 21px;
+  color: #14225a;
+}
+
+.atc-empty p {
+  font-size: 13px;
+}
+
+/* =========================================
+   TRUST SECTION
+========================================= */
+
+.atc-trust-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 30px;
+  padding: 20px 15px;
+  background: white;
+  border: 1px solid #e5eafa;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(30, 58, 138, 0.05);
+}
+
+.atc-trust-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 5px 12px;
+  border-right: 1px solid #e2e8f5;
+}
+
+.atc-trust-item:last-child {
+  border-right: none;
+}
+
+.atc-trust-item > svg {
+  font-size: 28px;
+  color: #1e3a8a;
+}
+
+.atc-trust-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.atc-trust-item strong {
+  font-size: 13px;
+  color: #14225a;
+}
+
+.atc-trust-item span {
+  font-size: 11px;
+  color: #7b86a3;
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .atc-layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 15px;
+  }
+
+  .atc-products-section {
+    padding: 15px;
+  }
+
+  .atc-product-card {
+    grid-template-columns: 22px 95px minmax(100px, 1fr) 80px 100px 80px 35px;
+    gap: 9px;
+  }
+
+  .atc-product-image {
+    height: 100px;
+  }
+
+  .atc-product-info h3 {
+    font-size: 13px;
+  }
+
+  .atc-product-info p {
+    font-size: 11px;
+  }
+
+  .atc-product-pricing strong {
+    font-size: 14px;
+  }
+
+  .atc-item-total {
+    font-size: 13px;
+  }
+
+  .atc-quantity {
+    height: 35px;
+  }
+
+  .atc-summary-body {
+    padding: 17px 14px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .atc-page {
+    padding: 18px 10px 30px;
+  }
+
+  .atc-heading {
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .atc-heading-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 21px;
+    border-radius: 13px;
+  }
+
+  .atc-heading h1 {
+    font-size: 21px;
+  }
+
+  .atc-heading p {
+    font-size: 11px;
+  }
+
+  .atc-layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .atc-products-section {
+    padding: 13px;
+  }
+
+  .atc-product-card {
+    grid-template-columns: 20px 90px minmax(0, 1fr);
+    gap: 10px;
+    padding: 15px 0;
+  }
+
+  .atc-product-image {
+    height: 100px;
+  }
+
+  .atc-product-info h3 {
+    font-size: 13px;
+  }
+
+  .atc-product-info p {
+    font-size: 11px;
+    margin-bottom: 7px;
+  }
+
+  .atc-product-info .atc-stock {
+    font-size: 9px;
+    padding: 4px 7px;
+  }
+
+  .atc-product-pricing,
+  .atc-desktop-quantity,
+  .atc-item-total,
+  .atc-product-actions {
+    display: none;
+  }
+
+  .atc-mobile-price {
+    display: block;
+    color: #14225a;
+    font-size: 15px;
+    font-weight: 800;
+    margin-top: 9px;
+  }
+
+  .atc-mobile-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  .atc-mobile-actions .atc-quantity {
+    width: 100px;
+    height: 32px;
+  }
+
+  .atc-remove {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border: none;
+    background: transparent;
+    color: #dc3545;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .atc-summary {
+    position: static;
+    width: 100%;
+  }
+
+  .atc-summary-heading h2 {
+    font-size: 17px;
+  }
+
+  .atc-trust-section {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .atc-trust-item {
+    justify-content: flex-start;
+    border-right: none;
+    border-bottom: 1px solid #e2e8f5;
+    padding: 10px 15px;
+  }
+
+  .atc-trust-item:last-child {
+    border-bottom: none;
+  }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 420px) {
+
+  .atc-product-card {
+    grid-template-columns: 17px 76px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .atc-product-image {
+    height: 85px;
+  }
+
+  .atc-product-info h3 {
+    font-size: 12px;
+  }
+
+  .atc-product-info p {
+    font-size: 10px;
+  }
+
+  .atc-mobile-actions {
+    gap: 7px;
+  }
+
+  .atc-products-header {
+    gap: 8px;
+  }
+
+  .atc-select-all {
+    font-size: 12px;
+  }
+
+  .atc-clear-btn {
+    font-size: 11px;
+  }
+
+  .atc-products-footer span {
+    font-size: 10px;
+  }
+
+  .atc-total-row strong {
+    font-size: 21px;
+  }
+
+}
