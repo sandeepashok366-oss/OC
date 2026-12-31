@@ -19,7 +19,7 @@ import Kitchen from "../assets/Categories/Kitchen1.png";
 import Sports from "../assets/Categories/Sports1.png";
 import Toys from "../assets/Categories/Toy1.png";
 import { useNavigate } from 'react-router-dom'
-
+import FAQ from './FAQ'
 /* =========================================
    SCROLL TO TOP BUTTON
    ========================================= */
@@ -209,8 +209,6 @@ const features = [
   { icon: <HeadsetIcon />, title: "AI-Powered Support", description: "Instant help, 24×7", a1: "#e11d48", a2: "#fda4af" }
 ];
 
-// Duplicated list: used for the infinite auto-scroll on mobile.
-// On desktop/tablet, CSS hides every item after the 5th one.
 const loopFeatures = [...features, ...features];
 
 const Services = () => {
@@ -339,6 +337,7 @@ function Home() {
         {/* product */}
         <Product/>
         {/* footer */}
+        <FAQ/>
         <Footer/>
 
         {/* scroll to top */}

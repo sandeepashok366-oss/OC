@@ -61,8 +61,9 @@ import BeautyS3 from "../assets/BeautyS/beautyS3.webp";
 import BeautyS4 from "../assets/BeautyS/beautyS4.jpg";
 import BeautyS5 from "../assets/BeautyS/beautyS5.png";
 import { useNavigate } from "react-router-dom";
+import { useWishlist } from "../Custom/WishlistContext";
 
-
+import useCart from "../Custom/useCart";
 
 const productData = [
   {
@@ -332,7 +333,7 @@ const categoryProducts = {
     { id: 205, product: jewel5, title: "Jewel Five", description: "A perfect gift choice.", price: 3499 },
   ],
   Beauty: [
-    // Beauty images are not imported yet. Add your own images and import them like the others.
+    // Beauty images 
     { id: 301, product: BeautyS1, title: "Lip Balm", description: "Soft, smooth and moisturised lips.", price: 299 },
     { id: 302, product: BeautyS2, title: "Beauty Two", description: "Daily glow essentials.", price: 599 },
     { id: 303, product: BeautyS3, title: "Beauty Three", description: "Gentle care for your skin.", price: 799 },
@@ -360,12 +361,12 @@ const MAX_DOTS = 3;
 
 function Product() {
   const [activeCategory, setActiveCategory] = useState(null);
-  // FIX: pehle ye `product` naam se tha aur neeche map ke andar bhi `const product = product[index]`
-  // likha tha (same naam), isse error aata tha. Isliye list ka naam `products` kar diya.
+  
   const products = activeCategory ? categoryProducts[activeCategory] : productData;
   const [hoveredCategory, setHoveredCategory] = useState(null);
-  const [wishlist, setWishlist] = useState([]);
-  const [cart, setCart] = useState([]);
+  const { isWishlisted, toggleWishlist } = useWishlist();
+  // const [cart, setCart] = useState([]);
+  // const { addToCart: addItem, getQuantity } = useCart();
   const [current, setCurrent] = useState(Math.min(2, productData.length - 1));
   const [flippedIds, setFlippedIds] = useState([]);
   const [peelKey, setPeelKey] = useState(0);
@@ -376,7 +377,7 @@ function Product() {
   const touchStartRef = useRef({ x: 0, y: 0 });
  const navigate = useNavigate();
   const total = products.length;
-
+const { addToCart, getQuantity } = useCart();
    
   useEffect(() => {
     const start = Math.min(2, products.length - 1);
@@ -467,10 +468,9 @@ function Product() {
   const dotStart = clamp(current - 1, 0, total - dotCount);
   const visibleDots = Array.from({ length: dotCount }, (_, i) => dotStart + i);
 
-  const toggleWishlist = (id) => {
-    setWishlist((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
+  
+  const handleWishlist = (item) => {
+    toggleWishlist({ ...item, image: item.product });
   };
 
   const shareProduct = async (product) => {
@@ -490,11 +490,7 @@ function Product() {
     }
   };
 
-  const addToCart = (product) => {
-    setCart((prev) =>
-      prev.some((item) => item.id === product.id) ? prev : [...prev, product]
-    );
-  };
+  
 
   const handleCenterFirstHover = (id) => {
     setFlippedIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
@@ -564,8 +560,8 @@ function Product() {
             const product = products[index];
             const isCenter = offset === 0;
             const isFlipped = isCenter && flippedIds.includes(product.id);
-            const inWishlist = wishlist.includes(product.id);
-            const inCart = cart.some((item) => item.id === product.id);
+            const inWishlist = isWishlisted(product.id);
+           const inCart = getQuantity(product.id) > 0;
 
             return (
               <div
@@ -594,7 +590,7 @@ function Product() {
                     aria-pressed={inWishlist}
                     onClick={(e) => {
                       e.stopPropagation();
-                      toggleWishlist(product.id);
+                      handleWishlist(product);
                     }}
                   >
                     {inWishlist ? <FaHeart /> : <FaRegHeart />}
@@ -604,7 +600,10 @@ function Product() {
                     type="button"
                     className="feat-action"
                     aria-label="Share product"
-                    
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      shareProduct(product);
+                    }}
                   >
                     <FaShareAlt />
                   </button>
@@ -643,7 +642,11 @@ function Product() {
                         className={`feat-add-btn ${inCart ? "cart-added" : ""}`}
                         onClick={(e) => {
                           e.stopPropagation();
-                          addToCart(product);
+                          addToCart({
+  ...product,
+  image: product.product,
+  name: product.title,
+});
                         }}
                       >
                         <FaShoppingBag />
@@ -678,8 +681,8 @@ function Product() {
           {products.map((product, index) => {
             const isCenter = index === current;
             const isFlipped = isCenter && flippedIds.includes(product.id);
-            const inWishlist = wishlist.includes(product.id);
-            const inCart = cart.some((item) => item.id === product.id);
+            const inWishlist = isWishlisted(product.id);
+            const inCart = getQuantity(product.id) > 0;
 
             return (
               <div
@@ -697,7 +700,7 @@ function Product() {
                     aria-pressed={inWishlist}
                     onClick={(e) => {
                       e.stopPropagation();
-                      toggleWishlist(product.id);
+                      handleWishlist(product);
                     }}
                   >
                     {inWishlist ? <FaHeart /> : <FaRegHeart />}

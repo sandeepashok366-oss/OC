@@ -19,7 +19,7 @@ const features = [
   ['Best For', 'Book clubs, travel reading, gifting and fiction lovers'],
 ];
 
-// Publisher, pages, ISBN apni actual copy se dekh kar bharo
+
 const itemDetails = [
   ['Book Title', 'Disappearing Earth'],
   ['Author', 'Julia Phillips'],
@@ -32,7 +32,7 @@ const itemDetails = [
   ['Item Type', 'Novel'],
 ];
 
-// ek hi block, teeno section isi se bante hain
+
 function InfoBlock({ title, rows }) {
   return (
     <details className="info-block" open>

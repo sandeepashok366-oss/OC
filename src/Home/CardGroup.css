@@ -509,3 +509,36 @@
     padding: 16px 0 16px 16px;
   }
 }
+
+/* Text thoda niche */
+.hero-content {
+  padding: 7cqw 0 0 2.4cqw;
+}
+
+/* Description saaf dikhe */
+.hero-wrapper .hero-group .hero-desc {
+  color: #fff;
+  font-weight: 600;
+}
+.hero-wrapper .hero-community .hero-desc {
+  color: #2b2f3d;
+  font-weight: 600;
+}
+
+
+.hero-title { max-width: 55cqw; }
+.hero-desc  { max-width: 46cqw; }
+
+/* Group card */
+.hero-group .hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,.75), rgba(0,0,0,.4) 40%, transparent 65%);
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .hero-content { padding: 28px 0 16px 16px; }
+  .hero-title, .hero-desc { max-width: 100%; }
+}

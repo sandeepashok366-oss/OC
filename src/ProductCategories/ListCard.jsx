@@ -4,29 +4,47 @@ import {
   FaStar, FaTshirt, FaShieldAlt, FaTruck,
   FaGem, FaArrowDown, FaShoppingCart, FaChevronRight,
 } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
 
 const listThemes = [
-  { key: "blue",   badge: "",   
+  { key: "blue",   badge: "",
     tags: [[FaTshirt, ""], [FaShieldAlt, "Premium Quality"], [FaTruck, "Free Delivery"]] },
-  { key: "orange", badge: "", 
+  { key: "orange", badge: "",
     tags: [[FaTshirt, ""], [FaGem, "Best Quality"], [FaTruck, "Fast Shipping"]] },
-  { key: "purple", badge: "",   
+  { key: "purple", badge: "",
     tags: [[FaTshirt, "Stylish Fit"], [FaGem, "Premium Fabric"], [FaTruck, "Free Shipping"]] },
 ];
 
 const getPrice = (price) => Number(price.replace(/,/g, ""));
 
-const ListCard = ({ product, index, isWishlisted, isAdded, onWishlist, onAdd, onOpen }) => {
-  const { key, badge, tags } = listThemes[index % listThemes.length];
+const ListCard = ({ product, index, isWishlisted, isAdded, onWishlist, onAdd, onOpen, isOpen }) => {
+  const { key, tags } = listThemes[index % listThemes.length];
   const original = getPrice(product.originalPrice);
   const discount = Math.round(((original - getPrice(product.salePrice)) / original) * 100);
-const navigate = useNavigate();
+  
+  const handleOpen = onOpen || isOpen;
+
   return (
     <div className={`list-card ${key}`}>
-      <div className="list-image">
+      <div className={`list-image ${product.secondImage ? "has-hover" : ""}`}>
+        <img
+          className="list-main-img"
+          src={product.image}
+          alt={product.name}
+          loading="lazy"
+          onClick={handleOpen}
+        />
+
        
-       <img src={product.image} alt={product.name} loading="lazy" onClick={onOpen} />
+        {product.secondImage && (
+          <img
+            className="list-hover-img"
+            src={product.secondImage}
+            alt={`${product.name} alternate`}
+            loading="lazy"
+            onClick={handleOpen}
+          />
+        )}
+
         <button type="button" className="list-heart" aria-label="Toggle wishlist" onClick={onWishlist}>
           <svg width="18" height="18" viewBox="0 0 24 24" strokeWidth="2.2"
             fill={isWishlisted ? "#ff4b62" : "none"}
@@ -41,18 +59,18 @@ const navigate = useNavigate();
         <div className="list-rating">
           <FaStar /> <strong>{product.rating}</strong> <small>(Reviews)</small>
         </div>
-        <div className="list-tags">
+        {/* <div className="list-tags">
           {tags.map(([Icon, text]) => (
             <span key={text}><Icon /> {text}</span>
           ))}
-        </div>
+        </div> */}
       </div>
 
       <div className="list-price">
         <strong>₹{product.salePrice}</strong>
         <div>
           <del>₹{product.originalPrice}</del>
-          <span className="list-off"><FaArrowDown /> {discount}% OFF</span>
+          {/* <span className="list-off"><FaArrowDown /> {discount}% OFF</span> */}
         </div>
       </div>
 

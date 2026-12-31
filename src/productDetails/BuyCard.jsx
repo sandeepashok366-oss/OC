@@ -14,8 +14,9 @@ import {
   BadgeCheck,
 } from "lucide-react";
 import "./BuyCard.css";
-
+import useCart from "../Custom/useCart";
 export default function BuyCard({
+  product,
   price = 299,
   mrp = 499,
   discount = 40,
@@ -36,7 +37,7 @@ export default function BuyCard({
   const buyTimers = useRef([]);
   const orderQty = useRef(1);
   const buyCalled = useRef(false);
-
+const {addToCart} = useCart();
   
   useEffect(
     () => () => {
@@ -46,15 +47,26 @@ export default function BuyCard({
     []
   );
 
-  const handleAddToCart = () => {
-    if (cartStep) return;
-    onAddToCart?.(quantity);
-    setCartStep("run");
-    cartTimers.current = [
-      setTimeout(() => setCartStep("done"), 2400),
-      setTimeout(() => setCartStep(""), 4400),
-    ];
-  };
+ const handleAddToCart = () => {
+  if (cartStep || !product) return;
+
+  addToCart(
+    {
+      ...product,
+      image: product.image ?? image,
+      price: product.price ?? price,
+      oldPrice: product.oldPrice ?? mrp,
+    },
+    quantity
+  );
+
+  setCartStep("run");
+
+  cartTimers.current = [
+    setTimeout(() => setCartStep("done"), 2400),
+    setTimeout(() => setCartStep(""), 4400),
+  ];
+};
 
   const handleBuyNow = () => {
     if (buyStep) return;
@@ -119,11 +131,7 @@ export default function BuyCard({
 
       {/* 2. Stock & Seller */}
       <div className="buy-card__stock-section">
-        <div className="buy-card__stock">
-          <span className={`buy-card__dot ${inStock ? "in-stock" : "out-stock"}`} />
-          <span>{inStock ? "In Stock" : "Out of Stock"}</span>
-        </div>
-         <hr className="buy-card__divider" />
+      
         <div className="buy-card__delivery-section">
         <div className="buy-card__location">
           <MapPin size={16} className="buy-card__icon-muted" />
@@ -146,7 +154,11 @@ export default function BuyCard({
 
       <hr className="buy-card__divider" />
 
-     
+       <div className="buy-card__stock">
+          <span className={`buy-card__dot ${inStock ? "in-stock" : "out-stock"}`} />
+          <span>{inStock ? "In Stock" : "Out of Stock"}</span>
+        </div>
+       
       <div className="buy-card__quantity-row">
         <label className="buy-card__quantity-label">Quantity:</label>
         <div className="buy-card__stepper">
@@ -173,14 +185,16 @@ export default function BuyCard({
       {/* 4. Action Buttons */}
       <div className="buy-card__actions">
         {/* Add to Cart */}
-        <button
-          type="button"
-          className={`buy-card__btn buy-card__btn--cart bc-atc ${cartStep}`}
-          onClick={handleAddToCart}
-        >
+       <button
+  type="button"
+  className={`buy-card__btn buy-card__btn--cart bc-atc ${cartStep}`}
+  onClick={handleAddToCart}
+>
           <span className="bc-atc-label">
             <ShoppingCart size={18} />
-            <span>Add to Cart</span>
+        <button onClick={handleAddToCart}>
+Add to cart
+        </button>
           </span>
 
           {cartStep === "run" && (

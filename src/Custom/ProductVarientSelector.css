@@ -30,9 +30,9 @@
 }
 
 .pvs-option {
-  min-width: 58px;
-  min-height: 42px;
-  padding: 9px 16px;
+  min-width: 38px;
+  min-height: 22px;
+  padding: 8px 12px;
   border: 1px solid #d6dce7;
   border-radius: 9px;
   background: #fff;
@@ -237,5 +237,16 @@
 }
 
 .view-chart-heading{
-  color: black;
+  color: rgb(10, 68, 195);
+}
+.pvs-chart-btn {
+    position: relative;
+    z-index: 2;
+    border-bottom: none;
+}
+
+.view-chart-heading {
+    display: inline-block;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #2563eb;
 }

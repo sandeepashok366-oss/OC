@@ -5,7 +5,6 @@ import novel3 from '../assets/novels/novel3.webp';
 import novel4 from '../assets/novels/novel4.jpg';
 import './productDetails.css';
 
-
 import Header from '../Layout/Header';
 import SimillarProduct from './SimillarProduct';
 import ImageModal from './ImageModal';
@@ -19,6 +18,7 @@ import BuyCard from './BuyCard';
 import SecondSectionProductDetails from './SecondSectionProductDetails';
 import ProductVariantSelector from '../Custom/ProductVarientSelector';
 import HeartButton from '../Custom/HeartButton';
+import OfferBanner from "./OfferBanner";
 
 /* Scroll to top button */
 const ScrollToTop = () => {
@@ -78,12 +78,14 @@ const ZOOM = 4;
 const LENS = 100 / ZOOM;
 
 const RATING_BREAKDOWN = [
-  { key: 'smile', label: 'Smile', emoji: '🙂', percent: 78, fillColor: 'rgba(245, 158, 11, 0.22)', ringColor: 'rgba(245, 158, 11, 0.35)' },
-  { key: 'happy', label: 'Happy', emoji: '😄', percent: 56, fillColor: 'rgba(250, 204, 21, 0.22)', ringColor: 'rgba(250, 204, 21, 0.35)' },
-  { key: 'normal', label: 'Normal', emoji: '😐', percent: 63, fillColor: 'rgba(148, 163, 184, 0.22)', ringColor: 'rgba(148, 163, 184, 0.35)' },
-  { key: 'sad', label: 'Sad', emoji: '🙁', percent: 44, fillColor: 'rgba(56, 189, 248, 0.20)', ringColor: 'rgba(56, 189, 248, 0.35)' },
-  { key: 'crying', label: 'Crying', emoji: '😢', percent: 38, fillColor: 'rgba(129, 140, 248, 0.22)', ringColor: 'rgba(129, 140, 248, 0.35)' },
+  { stars: 5, emoji: '🥰', label: 'Absolute Love!', percent: 78, bar: 92, color: '#f7c04a,#c98a1c', text: '#b7791f' },
+  { stars: 4, emoji: '👍', label: 'Very Good', percent: 56, bar: 56, color: '#ffdc6b,#f5c02c', text: '#b7851f' },
+  { stars: 3, emoji: '🤔', label: 'It’s Okay', percent: 63, bar: 63, color: '#efc57a,#d39b48', text: '#a8762c' },
+  { stars: 2, emoji: '😐', label: 'Needs Improvement', percent: 44, bar: 44, color: '#ffc0a0,#f89468', text: '#b9602f' },
+  { stars: 1, emoji: '😖', label: 'Not For Me', percent: 38, bar: 38, color: '#ffd6d6,#f28b8b', text: '#9c5b6d' },
 ];
+
+
 
 const DESC_LIMIT = 90;
 
@@ -157,24 +159,19 @@ function Accordion({ title, defaultOpen = false, children }) {
 
 function ProductDetails() {
   const [activeImage, setActiveImage] = useState(product.images[1]);
-  const [cumActive] = useState(communityimg[0]);
-  const [quantity, setQuantity] = useState(1);
   const [lens, setLens] = useState(null);
   const [showFullDesc, setShowFullDesc] = useState(false);
   const [showRatingBreakdown, setShowRatingBreakdown] = useState(false);
   const [showModal, setShowModal] = useState(false);
-
- const [selectVarient,setSelectVarient]=useState("");
-
+  const [, setSelectVarient] = useState("");
  
-
-
-
   const isLongDesc = product.description.length > DESC_LIMIT;
   const visibleDesc =
     showFullDesc || !isLongDesc
       ? product.description
       : product.description.slice(0, DESC_LIMIT).trimEnd();
+
+  const discount = Math.round(((product.mrp - product.price) / product.mrp) * 100);
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -185,22 +182,26 @@ function ProductDetails() {
     setLens({ left: clamp(x), top: clamp(y) });
   };
 
-  const discount = Math.round(((product.mrp - product.price) / product.mrp) * 100);
+  const openModal = () => {
+    setLens(null);
+    setShowModal(true);
+  };
 
   return (
     <>
       <Header />
+      <OfferBanner/>
+
       <div className="product-details">
+        {/* ================= FIRST SECTION ================= */}
         <section className="product-details-img">
           <div className="main-img">
+            {/* Fixed size box */}
             <div
               className="main-img-area"
               onMouseMove={handleMouseMove}
               onMouseLeave={() => setLens(null)}
-              onDoubleClick={() => {
-                setLens(null);
-                setShowModal(true);
-              }}
+              onDoubleClick={openModal}
             >
               <img src={activeImage} alt={product.title} />
 
@@ -217,22 +218,12 @@ function ProductDetails() {
               )}
             </div>
 
-            <button
-              type="button"
-              className="image-click"
-              onClick={() => {
-                setLens(null);
-                setShowModal(true);
-              }}
-            >
+            <button type="button" className="image-click" onClick={openModal}>
               Click to see full view
             </button>
 
             <div className="img-icons">
-              <span title="Wishlist">
-               
-                <HeartButton/>
-              </span>
+              <HeartButton />
               <span title="Share">
                 <svg viewBox="0 0 24 24">
                   <path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1" />
@@ -273,7 +264,6 @@ function ProductDetails() {
 
         {showModal && (
           <ImageModal
-            // images={product.images}
             images={product.images.includes(activeImage) ? product.images : [activeImage, ...product.images]}
             activeImage={activeImage}
             onSelect={setActiveImage}
@@ -284,6 +274,7 @@ function ProductDetails() {
 
         {/* ================= SECOND SECTION ================= */}
         <section className="product-details-title">
+          
           <h1>{product.title}</h1>
 
           <div className="rating">
@@ -301,46 +292,85 @@ function ProductDetails() {
                 (view)
               </button>
 
-              {showRatingBreakdown && (
-                <div className="rating-pop-wrap">
-                  <div className="rating-pop" role="dialog" aria-label="Rating breakdown">
-                    <button
-                      type="button"
-                      className="rating-close"
-                      onClick={() => setShowRatingBreakdown(false)}
-                      aria-label="Close"
-                    >
-                      ✕
-                    </button>
+             {showRatingBreakdown && (
+  <div className="rating-pop-wrap">
+    <div className="rating-pop rating-pop--verdict" role="dialog" aria-label="Rating breakdown">
+      <button
+        type="button"
+        className="rating-close"
+        onClick={() => setShowRatingBreakdown(false)}
+        aria-label="Close"
+      >
+        ✕
+      </button>
 
-                    <p className="rating-pop-title">
-                      <span>★★★★☆</span> 4.2 out of 5
-                    </p>
+      <div className="rv-top">
+        <div className="rv-gauge">
+          <svg viewBox="28 8 204 172" aria-hidden="true">
+            <defs>
+              <linearGradient id="rvArcPop" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="#ee8a35" />
+                <stop offset="0.5" stopColor="#f3b640" />
+                <stop offset="1" stopColor="#f7c95c" />
+              </linearGradient>
+            </defs>
+            <path className="rv-arc-track" d="M56.3 161.6 A90 90 0 1 1 203.7 161.6" />
+            <path className="rv-arc-fill"pathLength="100" d="M56.3 161.6 A90 90 0 1 1 203.7 161.6" />
+          </svg>
+          <strong className="rv-score">4.7<span>⭐</span></strong>
+        </div>
 
-                    {RATING_BREAKDOWN.map((item, index) => (
-                      <div className="rating-row" key={item.key}>
-                        <span className="rating-star">{5 - index} star</span>
+        <div className="rv-summary">
+          <h3>The Verdict</h3>
+          <p>0007 Verified Reviews</p>
+          <div className="rv-badges">
+            <span className="rv-badge rv-badge--top">🔥 Top Rated</span>
+            <span className="rv-badge rv-badge--rec">96% Recommend</span>
+            <span className="rv-badge rv-badge--rec">Verified Buyers</span>
+          </div>
+        </div>
+      </div>
 
-                        <div
-                          className="rating-bar"
-                          style={{
-                            '--fill': `${item.percent}%`,
-                            '--bar-color': item.ringColor,
-                          }}
-                        >
-                          <span>{item.percent}%</span>
-                        </div>
+      <div className="rv-rows">
+        {RATING_BREAKDOWN.map((row) => (
+          <div className="rv-row" key={row.stars}>
+            <div className="rv-row-label">
+              <span className="rv-stars" aria-hidden="true">
+                {'★'.repeat(row.stars)}
+                <i>{'★'.repeat(5 - row.stars)}</i>
+              </span>
+            </div>
 
-                        <span className="rating-emoji" role="img" aria-label={item.label}>
-                          {item.emoji}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
+            <div className="rv-meter">
+              <div className="rv-meter-head">
+                <span>{row.emoji} {row.label}</span>
+                <span style={{ color: row.text }}>{row.percent}%</span>
+              </div>
+              <div className="rv-meter-line">
+                <div className="rv-track">
+                  <div
+                    className="rv-fill"
+                    style={{
+                      width: `${row.bar}%`,
+                      background: `linear-gradient(90deg, ${row.color})`,
+                    }}
+                  />
+                  {row.quote && <span className="rv-quote">{row.quote}</span>}
                 </div>
-              )}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      
+    </div>
+  </div>
+)}
             </span>
           </div>
+
+          <hr />
 
           <p className="price">
             <span className="discount">-{discount}%</span> ₹{product.price}
@@ -349,14 +379,10 @@ function ProductDetails() {
             M.R.P.: <del>₹{product.mrp}</del>
           </p>
 
+          <SecondSectionProductDetails onImageChange={setActiveImage} />
 
-       <SecondSectionProductDetails onImageChange = {(image)=>setActiveImage(image)}/>
-          
-          
-          <ProductVariantSelector category="shoes" onVariantChange={setSelectVarient}/>
-          
-          
-        
+          <ProductVariantSelector category="shoes" onVariantChange={setSelectVarient} />
+
           <Accordion title="Top highlights" defaultOpen>
             <InfoTable rows={highlights} />
           </Accordion>
@@ -399,45 +425,43 @@ function ProductDetails() {
 
           <hr />
 
-    <div className="pd-rating-accordion">
-  <div className="pd-rating-summary">
-
-    {/* Left: book image */}
-    <img
-      src={product.images[0]}
-      alt="product review"
-      className="rating-img"
-    />
-
-    {/* Middle: Top Rating + paragraph */}
-    <div className="pd-rating-info">
-      <div className="pd-rating-head-row">
-        <h4>Top Rating</h4>
-
-        <div className="pd-rating-side-stars" aria-label="5 out of 5 stars">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <svg key={i} viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9L12 2.6z" />
-            </svg>
-          ))}
-        </div>
-      </div>
-
-      <p>4.2 out of 5 · Based on customer reviews</p>
+<div className="tr-card">
+  <div className="tr-inner">
+    <div className="tr-book">
+      <img src={product.images[0]} alt="Reviewed book" />
     </div>
 
-    {/* Right: emoji */}
-    <span className="pd-rating-emoji" role="img" aria-label="Happy">
-      😄
-    </span>
+    <div className="tr-info">
+      <div className="tr-title">
+        TOP RATING <i aria-hidden="true">✨</i>
+      </div>
 
+      <div className="tr-star-row">
+        <div className="tr-stars" role="img" aria-label="4.2 out of 5 stars">
+          <span>★★★★★</span>
+          <span className="tr-stars-fill">★★★★★</span>
+        </div>
+        <button
+          type="button"
+          className="tr-view"
+          onClick={() =>
+            document.querySelector(".pdr-section")?.scrollIntoView({ behavior: "smooth" })
+          }
+        >
+          view
+        </button>
+      </div>
+    </div>
+
+    <span className="tr-emoji" aria-hidden="true">😊</span>
   </div>
 </div>
         </section>
 
+        {/* ================= THIRD SECTION ================= */}
         <section className="product-details-trends">
           <div className="side-community">
-            <img src={cumActive} alt="MAXZO Community" />
+            <img src={communityimg[0]} alt="MAXZO Community" />
             <div className="side-community-text">
               <h3>Join the MAXZO Community</h3>
               <p>Reviews and ideas from shoppers like you</p>
@@ -446,14 +470,23 @@ function ProductDetails() {
           </div>
 
           <div>
-            <BuyCard />
+           <BuyCard
+  product={product}
+  price={product.price}
+  mrp={product.oldPrice}
+  discount={product.discount}
+  image={product.image}
+  onBuyNow={(qty) => {
+    console.log("Buy Now Quantity:", qty);
+  }}
+/>
           </div>
         </section>
       </div>
 
       <SimillarProduct />
       <ProductAPlusSection />
-      <ProductDetailandReview />
+      {/* <ProductDetailandReview /> */}
       <ScrollToTop />
       <Footer />
     </>

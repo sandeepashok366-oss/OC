@@ -15,12 +15,13 @@ function App() {
       <Route path="/productdetails" element={<ProductDetails />} />
       <Route path="/product-categories" element={<ProductCategories />} />
 
-      {/* */}
+    
       <Route path="/auth-page" element={<AuthPage />} />
       <Route path="/login" element={<AuthPage />} />
       <Route path="/signup" element={<AuthPage />} />
       <Route path="/addtocart" element = {<AddToCart/>}   />
       <Route path="/wish-list" element = {<Wishlist/>}    />
+      
     </Routes>
   );
 }

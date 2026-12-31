@@ -14,16 +14,16 @@ import book10 from "../assets/books/book10.jpg";
 const ITEMS_PER_PAGE = 10; 
 
 const productItem = [
-  { name: "Book1",  icon: book1,  price: 12059, mrp: 14099 },
-  { name: "Book2",  icon: book2,  price: 8099,  mrp: 9099  },
-  { name: "Book3",  icon: book3,  price: 12059, mrp: 13099 },
-  { name: "Book4",  icon: book4,  price: 12059, mrp: 13099 },
-  { name: "Book5",  icon: book5,  price: 12059, mrp: 13099 },
-  { name: "Book6",  icon: book6,  price: 13049, mrp: 14099 },
-  { name: "Book7",  icon: book7,  price: 11069, mrp: 12099 },
-  { name: "Book8",  icon: book8,  price: 12099, mrp: 1232   },
-  { name: "Book9",  icon: book9,  price: 1399, mrp: 1234   },
-  { name: "Book10", icon: book10, price: 1259, mrp: 1399 },
+  { name: "Book1",  icon: book1,  price: 299 },
+  { name: "Book2",  icon: book2,  price: 249 },
+  { name: "Book3",  icon: book3,  price: 349 },
+  { name: "Book4",  icon: book4,  price: 299 },
+  { name: "Book5",  icon: book5,  price: 199 },
+  { name: "Book6",  icon: book6,  price: 279 },
+  { name: "Book7",  icon: book7,  price: 329 },
+  { name: "Book8",  icon: book8,  price: 399 },
+  { name: "Book9",  icon: book9,  price: 259 },
+  { name: "Book10", icon: book10, price: 299 },
 ];
 
 function SecondSectionProductDetails({onImageChange}) {
@@ -65,11 +65,9 @@ if(onImageChange){
                 <img src={item.icon} alt={item.name} />
               </div>
               <div className="book-price">
-                <span className="current-price">₹{item.price.toFixed(2)}</span>
-                {item.mrp && (
-                  <span className="mrp-price">₹{item.mrp.toFixed(2)}</span>
-                )}
-              </div>
+  <span className="current-price">₹{item.price}</span>
+</div>
+         
             </div>
           );
         })}

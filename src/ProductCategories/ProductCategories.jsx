@@ -23,7 +23,7 @@ import move4 from "../assets/move4.png";
 import move5 from "../assets/move5.png";
 import move6 from "../assets/move6.png";
 import move7 from "../assets/move7.png";
-
+import {useWishlist} from "../Custom/WishlistContext";
 import Header from "../Layout/Header";
 import Footer from "../Layout/Footer";
 import All from "../assets/All/All.png";
@@ -58,7 +58,9 @@ import cI from "../assets/AllProduct/cI.png";
 import cBootle from "../assets/AllProduct/cBootle.png";
 import cElectric from "../assets/AllProduct/cElectric.png";
 import cKeyboard from "../assets/AllProduct/cKeyboard.png";
-
+import useCart from "../Custom/useCart";
+import tag from "../assets/shopCart.png";
+import EShopBanner from "./EShopBanner";
 const secondaryImages = [
       ShirtB, PantB,TshirtB,SuitB, cA, cB, cC, cD, cE, cF, cG, cH, cI, cBootle, cElectric, cKeyboard,
 ];
@@ -130,7 +132,7 @@ const GridProductCard = ({
     setTimeout(() => setJustAdded(false), 750);
   };
 
-  // Cursor move par card tilt
+  // Cursor move 
   const handleCardMouseMove = (e) => {
     const card = e.currentTarget;
     const rect = card.getBoundingClientRect();
@@ -190,38 +192,12 @@ const GridProductCard = ({
           >
             <HeartButton
               initialLiked={isWishlisted}
-              onToggle={() => onWishlist()}
+              onToggle={onWishlist}
             />
           </div>
 
-          {/* Quick Action Overlay */}
-          <div
-            className="quick-overlay"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="size-chips">
-              {["S", "M", "L", "XL"].map((size) => (
-                <button
-                  key={size}
-                  type="button"
-                  className={`size-chip ${
-                    selectedSize === size ? "is-selected" : ""
-                  }`}
-                  onClick={() => setSelectedSize(size)}
-                >
-                  {size}
-                </button>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              className="quick-view-btn"
-              onClick={onOpen}
-            >
-              Quick View
-            </button>
-          </div>
+          
+         
         </div>
       </div>
 
@@ -293,15 +269,17 @@ const GridProductCard = ({
     </div>
   );
 };
+const getColumns = () => {
+  if (window.innerWidth <= 768) return 2;
+  if (window.innerWidth <= 1150) return 3;
+  return 4;
+};
 
-/* =========================================================
-   MAIN PAGE
-========================================================= */
 const ProductCategories = () => {
   const [activeCategory, setActiveCategory] = useState("All");
-  const [wishlistItems, setWishlistItems] = useState([]);
-  const [cartQuantities, setCartQuantities] = useState({});
-
+ 
+  const { addToCart, setQuantity, getQuantity } = useCart();
+ const {isWishlisted,toggleWishlist} = useWishlist();
   const [minPrice, setMinPrice] = useState(0);
   const [maxPrice, setMaxPrice] = useState(10000);
   const [selectedBrands, setSelectedBrands] = useState([]);
@@ -321,6 +299,14 @@ const ProductCategories = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const ITEMS_PER_PAGE = 12;
   const navigate = useNavigate();
+  const [columns, setColumns] = useState(getColumns);
+
+useEffect(() => {
+  const onResize = () => setColumns(getColumns());
+  window.addEventListener("resize", onResize);
+  return () => window.removeEventListener("resize", onResize);
+}, []);
+
   const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   const brands = ["Nike", "Adidas", "Samsung", "Apple", "Others"];
@@ -332,29 +318,25 @@ const ProductCategories = () => {
     }));
   };
 
-  const handleWishlist = (id) => {
-    setWishlistItems((prev) =>
-      prev.includes(id)
-        ? prev.filter((item) => item !== id)
-        : [...prev, id]
-    );
-  };
+  
+  const wishlistId = (id) => `cat-${id}`;
 
-  const handleAddToBag = (id) => {
-    setCartQuantities((prev) => ({
-      ...prev,
-      [id]: (prev[id] || 0) + 1,
-    }));
-  };
-
-  const handleUpdateQty = (id, qty) => {
-    setCartQuantities((prev) => {
-      const next = { ...prev };
-      if (qty <= 0) delete next[id];
-      else next[id] = qty;
-      return next;
+  const handleWishlist = (product) => {
+    toggleWishlist({
+      ...product,
+      id: wishlistId(product.id),
+      price: product.salePrice,
+      oldPrice: product.originalPrice,
+      reviews: product.reviewCount,
     });
   };
+
+ 
+  const handleAddToBag = (product) => {
+  addToCart({ ...product, id: wishlistId(product.id) });
+};
+
+const handleUpdateQty = (id, qty) => setQuantity(wishlistId(id), qty);
 
   const handleBrand = (brand) => {
     setSelectedBrands((prev) =>
@@ -457,10 +439,18 @@ const ProductCategories = () => {
     setCurrentPage(page);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+ 
+const bannerAfter = Math.min(gridView ? columns * 2 : 2, pageProducts.length);
 
   return (
     <>
       <Header />
+      <div className="promo-banner">
+  <img
+    src={tag}
+    alt="DemoShop Special Offers"
+  />
+</div>
 
       <div className="ensemble-page">
         {/* CATEGORY NAVIGATION */}
@@ -705,38 +695,42 @@ const ProductCategories = () => {
                 </div>
               )}
 
-              {pageProducts.map((product, index) => {
-                const isWishlisted = wishlistItems.includes(product.id);
-                const quantity = cartQuantities[product.id] || 0;
+             {pageProducts.map((product, index) => {
+  const liked = isWishlisted(wishlistId(product.id));
+  const quantity = getQuantity(wishlistId(product.id));
 
-                if (!gridView) {
-                  return (
-                    <ListCard
-                      key={product.id}
-                      index={index}
-                      product={product}
-                      isWishlisted={isWishlisted}
-                      isAdded={quantity > 0}
-                      onWishlist={() => handleWishlist(product.id)}
-                      onAdd={() => handleAddToBag(product.id)}
-                      isOpen={() => navigate("/productdetails")}
-                    />
-                  );
-                }
+  return (
+    <React.Fragment key={product.id}>
+      {gridView ? (
+        <GridProductCard
+          product={product}
+          isWishlisted={liked}
+          onWishlist={() => handleWishlist(product)}
+          quantity={quantity}
+          onAdd={() => handleAddToBag(product)}
+          onUpdateQty={(qty) => handleUpdateQty(product.id, qty)}
+          onOpen={() => navigate("/productdetails")}
+        />
+      ) : (
+        <ListCard
+          index={index}
+          product={product}
+          isWishlisted={liked}
+          isAdded={quantity > 0}
+          onWishlist={() => handleWishlist(product)}
+          onAdd={() => handleAddToBag(product)}
+          isOpen={() => navigate("/productdetails")}
+        />
+      )}
 
-                return (
-                  <GridProductCard
-                    key={product.id}
-                    product={product}
-                    isWishlisted={isWishlisted}
-                    onWishlist={() => handleWishlist(product.id)}
-                    quantity={quantity}
-                    onAdd={() => handleAddToBag(product.id)}
-                    onUpdateQty={(qty) => handleUpdateQty(product.id, qty)}
-                    onOpen={() => navigate("/productdetails")}
-                  />
-                );
-              })}
+      {index === bannerAfter - 1 && (
+        <div className="grid-banner">
+          <EShopBanner />
+        </div>
+      )}
+    </React.Fragment>
+  );
+})}
             </div>
 
             {totalPages > 1 && (
@@ -774,6 +768,7 @@ const ProductCategories = () => {
       </div>
 
       <div className="cat-page"></div>
+      
       <Footer />
     </>
   );

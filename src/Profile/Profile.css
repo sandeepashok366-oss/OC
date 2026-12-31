@@ -1,0 +1,101 @@
+.prof {
+  width: 270px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.prof-user,
+.prof-menu {
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(11, 31, 58, .08);
+}
+
+.prof-menu { background: #fff; border: 1px solid #e8eaf0; }
+
+.prof-user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  color: #fff;
+  background: linear-gradient(120deg, #0b1f3a, #1d3f6e);
+  border-bottom: 3px solid #e8c583;
+}
+
+.prof-user > div:last-child { min-width: 0; }
+.prof-user small,
+.prof-user strong { display: block; }
+.prof-user small { font-size: 12px; color: #c5d0e2; }
+.prof-user strong { font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+
+.prof-avatar {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffa63d, #f07c12);
+  color: #1c1205;
+  font-size: 22px;
+  font-weight: 700;
+  box-shadow: 0 0 0 3px #0b1f3a, 0 0 0 5px #e8c583;
+}
+
+.prof-section { padding: 10px; border-bottom: 1px solid #eef0f4; }
+.prof-section:last-child { border-bottom: 0; }
+
+.prof-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 10px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: #5f6779;
+}
+
+.prof-section h3 svg {
+  flex-shrink: 0;
+  box-sizing: content-box;
+  padding: 7px;
+  border-radius: 10px;
+  background: #fff3e4;
+  color: #d96a06;
+}
+
+.prof-link {
+  display: block;
+  margin-top: 4px;
+  padding: 11px 14px 11px 56px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #14213a;
+  text-decoration: none;
+  transition: background .2s, padding .2s;
+}
+
+.prof-link:hover { background: #f5f6f9; padding-left: 62px; }
+
+.prof-link.active {
+  background: #fff3e4;
+  color: #9a4a02;
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 #f07c12;
+}
+
+.prof-link:focus-visible { outline: 2px solid #1d5fbf; outline-offset: -2px; }
+
+@media (max-width: 768px) {
+  .prof { width: 100%; }
+  .prof-menu { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prof-link { transition: none; }
+}

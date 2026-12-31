@@ -19,7 +19,8 @@ import {
 } from "react-icons/io5";
 import similerProduct from "../assets/SimilerProduct1.png";
 import HeartButton from "../Custom/HeartButton";
-
+import useCart from "../Custom/useCart";
+import {useNavigate} from "react-router-dom"
 const ProductData = [
   { name: "Toys", image: Toys, price: 2100 },
   { name: "Fashion", image: Fashion, price: 2200 },
@@ -35,7 +36,8 @@ function SimillarProduct() {
   const moveRef = useRef(null);
   const [liked, setLiked] = useState({});
   const [added, setAdded] = useState({});
-
+  const {addToCart} = useCart();
+  const navigate = useNavigate();
   const move = (dir) => {
     const el = moveRef.current;
     el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
@@ -44,10 +46,6 @@ function SimillarProduct() {
   const toggleLike = (name) =>
     setLiked((prev) => ({ ...prev, [name]: !prev[name] }));
 
-  const addToCart = (name) => {
-    setAdded((prev) => ({ ...prev, [name]: true }));
-    setTimeout(() => setAdded((prev) => ({ ...prev, [name]: false })), 1500);
-  };
 
   const share = async (name) => {
     const url = window.location.href;
@@ -85,7 +83,7 @@ function SimillarProduct() {
         {ProductData.map((p) => (
           <article className="sp-card" key={p.name}>
             <div className="sp-img-box">
-              <img src={p.image} alt={p.name} />
+              <img src={p.image} alt={p.name} onClick={() => navigate("/productdetails")} />
 
               <div className="sp-icons">
                 <button
@@ -106,14 +104,28 @@ function SimillarProduct() {
 
             <div className="sp-bottom">
               <p>₹{p.price.toLocaleString("en-IN")}</p>
-              <button
-                type="button"
-                className={`sp-cart ${added[p.name] ? "added" : ""}`}
-                onClick={() => addToCart(p.name)}
-                aria-label={`Add ${p.name} to cart`}
-              >
-                {added[p.name] ? <IoCheckmark /> : <IoCartOutline />}
-              </button>
+             <button
+  type="button"
+  className={`sp-cart ${added[p.name] ? "added" : ""}`}
+  onClick={() => {
+    addToCart({
+      id: p.name,
+      name: p.name,
+      image: p.image,
+      price: p.price,
+      oldPrice: p.price,
+    });
+
+    setAdded((prev) => ({ ...prev, [p.name]: true }));
+
+    setTimeout(() => {
+      setAdded((prev) => ({ ...prev, [p.name]: false }));
+    }, 1500);
+  }}
+  aria-label={`Add ${p.name} to cart`}
+>
+  {added[p.name] ? <IoCheckmark /> : <IoCartOutline />}
+</button>
             </div>
           </article>
         ))}

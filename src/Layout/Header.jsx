@@ -14,7 +14,7 @@ import { IoHome } from "react-icons/io5";
 import { FaShoppingCart, FaCartArrowDown } from "react-icons/fa";
 import "./Header.css";
 import AuthPage from "../RegisterPage/AuthPage";
-
+import {useWishlist} from "../Custom/WishlistContext";
 const fphNavLinks = [
   { name: "Category", href: "#category" },
   { name: "Brands", href: "#brands" },
@@ -24,6 +24,7 @@ const fphNavLinks = [
   { name: "Kids", href: "#kids" },
 ];
 
+import useCart from "../Custom/useCart";
 const fphSearchSlide = [
   "Search for a stylish coffee cup!",
   "Find your favourite travel mug!",
@@ -41,11 +42,11 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("home");
 const [openAuthModel, setOpenAuthModel] = useState(false);
-
+const {cartCount}= useCart();
   const headerRef = useRef(null);
   const searchInputRef = useRef(null);
   const navigate = useNavigate();
-
+ const {wishlist} = useWishlist();
   
   useEffect(() => {
     let sentence = 0;
@@ -193,21 +194,26 @@ const [openAuthModel, setOpenAuthModel] = useState(false);
               </li>
               <li>
                 <button type="button" title="Wishlist" className="fph-action-btn">
-                  <CiHeart />
-                  <span className="fph-badge">2</span>
+                  <CiHeart onClick = {()=>navigate("/wish-list")} />
+                  <span className="fph-badge">{wishlist.length > 0 && wishlist.length}</span>
                 </button>
               </li>
-              <li>
-                <Link
-                  to="/cart"
-                  title="Cart"
-                  aria-label="Open cart"
-                  className="fph-action-btn fph-cart-link"
-                >
-                  <FaShoppingCart />
-                 
-                </Link>
-              </li>
+             <li>
+  <Link
+    to="/addtocart"
+    title="Cart"
+    aria-label={`Cart, ${cartCount} items`}
+    className="fph-action-btn fph-cart-link"
+  >
+    <FaShoppingCart />
+
+    {cartCount > 0 && (
+      <span className="fph-badge">
+        {cartCount}
+      </span>
+    )}
+  </Link>
+</li>
             </ul>
           </div>
 
@@ -287,7 +293,7 @@ const [openAuthModel, setOpenAuthModel] = useState(false);
           }`}
           onClick={() => setActiveTab("wishlist")}
         >
-          <CiHeart />
+          <CiHeart onClick={()=>navigate("/wish-list")} />
           <span>Wishlist</span>
         </button>
 
@@ -298,7 +304,7 @@ const [openAuthModel, setOpenAuthModel] = useState(false);
           }`}
           onClick={() => {
             setActiveTab("cart");
-            navigate("/cart");
+            navigate("/addtocart");
           }}
         >
           <span className="fph-bottom-tab-icon">

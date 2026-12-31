@@ -14,7 +14,9 @@
   color: #14245c;
   max-width: 1440px;
   margin: 25px auto 0;
-  padding: 8px var(--page-gutter, 8px) 30px;
+  margin: 0 auto;                           
+padding: 0 var(--page-gutter, 8px) 30px;  
+  /* padding: 8px var(--page-gutter, 8px) 30px; */
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -1281,7 +1283,7 @@ display: block;
   }
 }
 
-/* Category item compact at <=1250px */
+
 .all-category-item {
   flex-direction: row;
   gap: 4px;
@@ -1303,3 +1305,86 @@ display: block;
   }
 }
 
+
+
+@property --card-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.product-grid.list-view .list-card {
+  position: relative;
+}
+
+.product-grid:not(.list-view) .product-card::after,
+.product-grid.list-view .list-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.8px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--card-angle),
+    transparent 0deg 270deg,
+    #b8860b 300deg,
+    #ffd700 330deg,
+    #fff3b0 345deg,
+    transparent 360deg
+  );
+
+
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  opacity: 1;
+  pointer-events: none;
+  z-index: 6;
+  animation: card-strip-run 3s linear infinite;
+}
+
+@keyframes card-strip-run {
+  to { --card-angle: 360deg; }
+}
+
+
+.promo-banner {
+  width: 100%;
+  padding: 0 4px;          
+  margin-bottom: -8px;    
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.promo-banner img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+}
+
+@media (max-width: 768px) {
+  .promo-banner {
+    padding: 8px;
+  }
+
+  .promo-banner img {
+    height: 90px;
+    border-radius: 8px;
+  }
+}
+
+
+.grid-banner {
+  grid-column: 1 / -1; 
+  min-width: 0;
+}
+
+.grid-banner .eb-wrap {
+  padding: 0;
+}

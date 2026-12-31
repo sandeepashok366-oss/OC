@@ -1,0 +1,95 @@
+.eb-wrap {
+  width: 100%;
+  padding: 10px 12px;
+  box-sizing: border-box;
+}
+
+/* Banner image ke ratio (2172x724) par hi box banega,
+   isliye shirt har screen size par sahi jagah rahegi */
+.eb {
+  width: 100%;
+  aspect-ratio: 2172 / 724;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  container-type: inline-size;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+}
+
+.eb-bg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.eb-btn {
+  position: absolute;
+  left: 49%;
+  bottom: 6%;
+  transform: translateX(-50%);
+  z-index: 3;
+  background: linear-gradient(135deg, #ffbd32, #ff8500);
+  color: #17200e;
+  border: none;
+  border-radius: 30px;
+  padding: 0.6em 1.8em;
+  font-size: clamp(9px, 1.15cqw, 17px);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 12px #ff9c2845;
+  transition: transform 0.3s;
+}
+
+.eb-btn:hover {
+  transform: translateX(-50%) translateY(-3px);
+}
+
+/* Shirt ki position: zarurat ho to yahi 4 values badlein */
+.eb-shirt-stage {
+  position: absolute;
+  left: 76.5%;   /* right/left */
+  top: 16%;      /* upar/neeche */
+  width: 19%;    /* chaudai */
+  height: 73%;   /* lambai */
+  z-index: 2;
+  pointer-events: none;
+}
+
+.eb-shirt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom; /* shirt podium par tikegi */
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.25));
+  opacity: 0;
+  transform: translateY(-12%) scale(0.94);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Pehli shirt hatne ke baad agli aayegi */
+.eb-shirt.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.6s ease 0.4s, transform 0.6s ease 0.4s;
+}
+
+@media (max-width: 600px) {
+  .eb-wrap {
+    padding: 8px;
+  }
+
+  .eb {
+    border-radius: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-shirt,
+  .eb-shirt.active {
+    transform: none;
+  }
+}

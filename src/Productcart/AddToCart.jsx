@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useState} from "react";
 import "./AddToCart.css";
 
 import {
@@ -14,48 +14,10 @@ import {
   FaCheckCircle
 } from "react-icons/fa";
 import Header from "../Layout/Header";
-import useCart from "../../custom/useCart";
+import useCart from "../Custom/useCart";
+import { useNavigate } from "react-router-dom";
 
-const initialProducts = [
-  {
-    id: 1,
-    name: "Wireless Headphones",
-    description: "Premium Sound Quality",
-    price: 2499,
-    oldPrice: 4999,
-    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400",
-    quantity: 1,
-    selected: true,
-    stock: "In Stock",
-    discount: "50% OFF"
-  },
-  {
-    id: 2,
-    name: "Smart Watch",
-    description: "Track Your Fitness",
-    price: 3999,
-    oldPrice: 6999,
-    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400",
-    quantity: 1,
-    selected: true,
-    stock: "In Stock",
-    discount: "43% OFF"
-  },
-  {
-    id: 3,
-    name: "Sports Shoes",
-    description: "Lightweight & Stylish",
-    price: 1999,
-    oldPrice: 3499,
-    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400",
-    quantity: 1,
-    selected: true,
-    stock: "In Stock",
-    discount: "43% OFF"
-  }
-];
-
-const formatPrice = (price) => `₹${price.toLocaleString("en-IN")}`;
+const formatPrice = (price) => `₹${Number(price || 0).toLocaleString("en-IN")}`;
 
 function AddToCart() {
   const {
@@ -69,10 +31,81 @@ function AddToCart() {
     updateQuantity,
     toggleProduct,
     selectAll,
-    removeProduct,
-    removeSelected,
-  } = useCart(initialProducts);
+    pending,
+    askRemove,
+    askRemoveSelected,
+    cancelRemove,
+    confirmRemove,
+  } = useCart();
+  const navigate = useNavigate();
+const [couponCode, setCouponCode] = useState("");
+const [appliedCoupon, setAppliedCoupon] = useState(null);
+const [couponMessage, setCouponMessage] = useState("");
+const [couponError, setCouponError] = useState(false);
 
+const coupons = {
+  SANDEEP10: {
+    discount: 10,
+    minOrder: 500,
+  },
+  SANDEEP20: {
+    discount: 20,
+    minOrder: 1000,
+  },
+  SANDEEP15: {
+    discount: 15,
+    minOrder: 300,
+  },
+};
+
+const couponDiscount = appliedCoupon
+  ? Math.round(subtotal * appliedCoupon.discount / 100)
+  : 0;
+
+const discountedTotal = Math.max(
+  0,
+  subtotal - couponDiscount + shipping
+);
+
+const applyCoupon = () => {
+  const code = couponCode.trim().toUpperCase();
+
+  if (!code) {
+    setCouponError(true);
+    setCouponMessage("Please enter a coupon code.");
+    return;
+  }
+
+  const coupon = coupons[code];
+
+  if (!coupon) {
+    setCouponError(true);
+    setCouponMessage("Invalid coupon code!");
+    return;
+  }
+
+  if (subtotal < coupon.minOrder) {
+    setCouponError(true);
+    setCouponMessage(
+      `Minimum order amount is ${formatPrice(coupon.minOrder)}`
+    );
+    return;
+  }
+
+  setAppliedCoupon(coupon);
+  setCouponCode(code);
+  setCouponError(false);
+  setCouponMessage(
+    `${coupon.discount}% discount applied successfully!`
+  );
+};
+
+const removeCoupon = () => {
+  setAppliedCoupon(null);
+  setCouponCode("");
+  setCouponMessage("");
+  setCouponError(false);
+};
   return (
     <>
   <Header/>
@@ -114,7 +147,8 @@ function AddToCart() {
 
             <button
               className="atc-clear-btn"
-              onClick={removeSelected}
+              onClick={askRemoveSelected}
+              disabled={selectedProducts.length === 0}
             >
               <FaTrash />
               Remove Selected
@@ -146,8 +180,8 @@ function AddToCart() {
                     <img
                       src={product.image}
                       alt={product.name}
-                    />
-                    <span>{product.discount}</span>
+                  onClick={()=>navigate("/productdetails")}  />
+                    
                   </div>
 
                   <div className="atc-product-info">
@@ -186,7 +220,7 @@ function AddToCart() {
 
                       <button
                         className="atc-remove"
-                        onClick={() => removeProduct(product.id)}
+                        onClick={() => askRemove(product)}
                       >
                         <FaTrash /> Remove
                       </button>
@@ -200,9 +234,10 @@ function AddToCart() {
 
                     <del>{formatPrice(product.oldPrice)}</del>
 
-                    <span className="atc-discount">
-                      {product.discount}
-                    </span>
+                    
+                   {product.oldPrice > product.price && (
+  <del>{formatPrice(product.oldPrice)}</del>
+)}
 
                   </div>
 
@@ -240,7 +275,7 @@ function AddToCart() {
 
                     <button
                       title="Remove product"
-                      onClick={() => removeProduct(product.id)}
+                      onClick={() => askRemove(product)}
                     >
                       <FaTrash />
                     </button>
@@ -254,7 +289,7 @@ function AddToCart() {
           )}
 
           <div className="atc-products-footer">
-            <button className="atc-continue">
+            <button className="atc-continue" onClick={()=>navigate("/product-categories")}>
               <FaArrowLeft />
               Continue Shopping
             </button>
@@ -296,10 +331,78 @@ function AddToCart() {
 
             <div className="atc-summary-divider"></div>
 
-            <div className="atc-total-row">
-              <span>Total Amount</span>
-              <strong>{formatPrice(totalAmount)}</strong>
-            </div>
+   <div className="atc-total-row">
+  <span>Total Amount</span>
+  <strong>
+    {formatPrice(discountedTotal)}
+  </strong>
+</div>
+
+{/* Coupon Section */}
+
+<div className="atc-coupon">
+
+  <h3>
+    <FaTag />
+    Apply Coupon
+  </h3>
+
+  {!appliedCoupon ? (
+    <div className="atc-coupon-input">
+
+      <input
+        type="text"
+        placeholder="Enter coupon code"
+        value={couponCode}
+        onChange={(e) => setCouponCode(e.target.value)}
+      />
+
+      <button onClick={applyCoupon}>
+        Apply
+      </button>
+
+    </div>
+  ) : (
+    <div className="atc-applied-coupon">
+
+      <span>
+        <FaCheckCircle />
+        {couponCode} Applied
+      </span>
+
+      <button onClick={removeCoupon}>
+        Remove
+      </button>
+
+    </div>
+  )}
+
+  {couponMessage && (
+    <p className={
+      couponError
+        ? "atc-coupon-error"
+        : "atc-coupon-success"
+    }>
+      {couponMessage}
+    </p>
+  )}
+
+  {!appliedCoupon && (
+    <small>
+      Try SANDEEP10, SANDEEP20 or SANDEEP15
+    </small>
+  )}
+
+  {appliedCoupon && (
+    <div className="atc-summary-row atc-coupon-saving">
+      <span>Coupon Discount</span>
+      <strong>
+        - {formatPrice(couponDiscount)}
+      </strong>
+    </div>
+  )}
+
+</div>
 
             {/* Coupon */}
 
@@ -310,7 +413,7 @@ function AddToCart() {
             <button
               className="atc-checkout"
               disabled={selectedProducts.length === 0}
-              onClick={() => alert("Connect your checkout page here!")}
+             onClick={() => navigate("/checkout")}
             >
               <FaLock />
               Proceed to Checkout
@@ -329,6 +432,34 @@ function AddToCart() {
      
 
     </div>
+
+      {/* Delete popup */}
+      {pending && (
+        <div className="cp-overlay" onClick={cancelRemove}>
+          
+          <div
+            className="cp-box"
+            role="dialog"
+            aria-modal="true"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button className="cp-close" onClick={cancelRemove} aria-label="Close">
+              ✕
+            </button>
+            <div className="cp-icon">✕</div>
+            <h2>Are you sure?</h2>
+            <p>{pending.message}</p>
+            <div className="cp-actions">
+              <button className="cp-no" onClick={cancelRemove}>
+                No, Cancel
+              </button>
+              <button className="cp-yes" onClick={confirmRemove}>
+                Yes, Remove
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       </>
   );
 }

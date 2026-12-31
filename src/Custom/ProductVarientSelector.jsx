@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "./ProductVarientSelector.css";
-import { FaCaretUp } from "react-icons/fa";
+
 const variantData = {
   shoes: {
     label: "Select Shoe Size",
@@ -120,7 +120,7 @@ function ProductVariantSelector({
             onClick={() => setChartOpen(true)}
           >
             <span className="view-chart-heading">View Size Chart</span>
-            <span className="up-heading"><FaCaretUp  /></span>
+           
           </button>
 
           {/* ✅ POPUP / MODAL */}

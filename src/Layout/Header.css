@@ -711,3 +711,36 @@
     display: inline-flex;
   }
 }
+.fph-cart-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.fph-badge {
+  position: absolute;
+  top: -8px;
+  right: -9px;
+
+  min-width: 18px;
+  height: 18px;
+
+  padding: 0 4px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ff6b00;
+  color: #fff;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  border: 2px solid #fff;
+  border-radius: 50px;
+
+  box-sizing: border-box;
+}

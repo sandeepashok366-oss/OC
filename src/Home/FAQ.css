@@ -1,0 +1,192 @@
+/* =====================================
+   FAQ SECTION LAYOUT
+===================================== */
+
+.faq-section {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 12px 24px;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter",
+    sans-serif;
+}
+
+.faq-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.9fr 1.15fr;
+  gap: 56px;
+  align-items: start;
+}
+
+/* =====================================
+   LEFT COLUMN (Heading + Image)
+===================================== */
+
+.faq-left {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  position: sticky;
+  top: 24px;
+}
+
+.faq-heading h2 {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #111827;
+  margin: 0 0 14px 0;
+} 
+
+.faq-heading h2 span {
+  color: #111827;
+}
+
+.faq-heading p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #4b5563;
+  margin: 0;
+  max-width: 420px;
+}
+
+.faq-image-wrapper {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  border: 1px solid #e5e7eb;
+  background-color: #f8fafc;
+}
+
+.faq-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* =====================================
+   RIGHT COLUMN (Accordion Cards)
+===================================== */
+
+.faq-right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.faq-item {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.faq-item:hover {
+  border-color: #d1d5db;
+}
+
+.faq-item.active {
+  background-color: #f8fafc;
+  border-color: #d1d5db;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+
+.faq-question-text {
+  font-size: 17px;
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.4;
+}
+
+.faq-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #4b5563;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.faq-chevron.open {
+  transform: rotate(180deg);
+}
+
+.faq-answer-wrapper {
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.faq-answer {
+  margin: 0;
+  padding: 0 24px 20px 24px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #6b7280;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 960px) {
+  .faq-container {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .faq-left {
+    position: static;
+  }
+
+  .faq-heading h2 {
+    font-size: 38px;
+  }
+
+  .faq-heading p {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .faq-section {
+    padding: 48px 16px;
+  }
+
+  .faq-heading h2 {
+    font-size: 32px;
+  }
+
+  .faq-question {
+    padding: 16px 18px;
+  }
+
+  .faq-question-text {
+    font-size: 15px;
+  }
+
+  .faq-answer {
+    padding: 0 18px 16px 18px;
+    font-size: 14px;
+  }
+}
