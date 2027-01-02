@@ -32,7 +32,7 @@
   background: linear-gradient(135deg, #ffbd32, #ff8500);
   color: #17200e;
   border: none;
-  border-radius: 30px;
+  border-radius: 9px;
   padding: 0.6em 1.8em;
   font-size: clamp(9px, 1.15cqw, 17px);
   font-weight: 700;
