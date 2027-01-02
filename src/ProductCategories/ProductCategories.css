@@ -1353,16 +1353,17 @@ display: block;
 
 .promo-banner {
   width: 100%;
-  padding: 0 4px;          
-  margin-bottom: -8px;    
+  padding: 10px 4px;          
+  margin-bottom: 10px;    
   box-sizing: border-box;
   overflow: hidden;
+   height: 100px;
 }
 
 .promo-banner img {
   display: block;
   width: 100%;
-  height: 190px;
+  height: 110px;
   object-fit: cover;
   object-position: center;
   border-radius: 12px;
@@ -1387,4 +1388,30 @@ display: block;
 
 .grid-banner .eb-wrap {
   padding: 0;
+}
+
+
+.promo-banner { height: auto; padding: 8px; margin-bottom: 0; }
+.promo-inner { position: relative; height: 110px; border-radius: 12px; overflow: hidden; }
+.promo-banner .promo-inner img { width: 100%; height: 100%; object-fit: cover; }
+
+.promo-text { position: absolute; left: 28px; top: 50%; transform: translateY(-50%); color: #fff; }
+.promo-text span { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: #ffb347; }
+.promo-text h2 { margin: 2px 0; font-size: 24px; line-height: 1.2; color: #fff; }
+.promo-text h2 b { color: #ff8c00; }
+.promo-text p { margin: 0; font-size: 12px; opacity: 0.85; }
+
+/* .promo-inner button {
+  position: absolute; left: 44%; top: 50%; transform: translateY(-50%);
+  padding: 9px 20px; border: 0; border-radius: 20px;
+  background: #ff8c00; color: #fff; font-family: inherit;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+} */
+
+@media (max-width: 768px) {
+  .promo-inner { height: 90px; }
+  .promo-banner .promo-inner img { object-position: right; }
+  .promo-text { left: 12px; max-width: 60%; }
+  .promo-text h2 { font-size: 15px; }
+  .promo-text span, .promo-text p, .promo-inner button { display: none; }
 }

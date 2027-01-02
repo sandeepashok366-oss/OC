@@ -242,7 +242,7 @@ export function BooksAndAuthorsPanel() {
 /* =========================================================
    CUSTOMER REVIEWS SIDEBAR (SINGLE)
 ========================================================= */
-export function CustomerReviewsSidebar({ className = '' }) {
+export function CustomerReviewsSidebar({ className = '', openAll = false, onCloseAll })  {
   const [reviews, setReviews] = useState(INITIAL_REVIEWS);
   const [userRating, setUserRating] = useState(0);
   const [userName, setUserName] = useState('');
@@ -254,13 +254,19 @@ export function CustomerReviewsSidebar({ className = '' }) {
   const fileInputRef = useRef(null);
 const [gallery, setGallery] = useState(null);
 const [activeIndex, setActiveIndex] = useState(0);
+const isAllOpen = showAll || openAll;
+
+const closeAll = () => {
+  setShowAll(false);
+  onCloseAll?.();
+};
 
 useEffect(() => {
-  if (!showAll && !writeReview && !gallery) return;
+  if (!isAllOpen && !writeReview && !gallery) return;
   const onKey = (e) => {
     if (e.key === 'Escape') {
       closeWriteReview();
-      setShowAll(false);
+      closeAll();
       setGallery(null);
     }
   };
@@ -270,24 +276,24 @@ useEffect(() => {
     document.body.style.overflow = '';
     window.removeEventListener('keydown', onKey);
   };
-}, [showAll, writeReview, gallery]);
+}, [isAllOpen, writeReview, gallery]);
  
 
-useEffect(() => {
-    if (!showAll && !writeReview) return;
-    const onKey = (e) => {
-      if (e.key === 'Escape') {
-        closeWriteReview();
-        setShowAll(false);
-      }
-    };
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', onKey);
-    };
-  }, [showAll, writeReview]);
+// useEffect(() => {
+//     if (!isAllOpen && !writeReview) return;
+//     const onKey = (e) => {
+//       if (e.key === 'Escape') {
+//         closeWriteReview();
+//         onCloseAll();
+//       }
+//     };
+//     document.body.style.overflow = 'hidden';
+//     window.addEventListener('keydown', onKey);
+//     return () => {
+//       document.body.style.overflow = '';
+//       window.removeEventListener('keydown', onKey);
+//     };
+//   }, [isAllOpen, writeReview]);
 
   useEffect(() => {
     return () => {
@@ -411,7 +417,7 @@ useEffect(() => {
 {Array.isArray(review.image) && review.image.length > 0 && (
   <div className="pdr-review-images">
     {review.image.slice(0, 3).map((img, i) => {
-      const hasMore = i === 2 && review.image.length > 3;
+      const hasMore = i === 3 && review.image.length > 3;
       return (
         <div className="pdr-review-thumb" key={i}>
           <img
@@ -534,7 +540,7 @@ useEffect(() => {
             >
               <div className="pdr-modal-head">
                 <h3>Write a Rating &amp; Review</h3>
-                <button type="button" onClick={closeWriteReview} aria-label="Close">
+                <button type="button" onClick={closeWriteReview} aria-label="Close" >
                   ✕
                 </button>
               </div>
@@ -555,7 +561,7 @@ useEffect(() => {
                         ★
                       </button>
                     ))}
-                    <span className="pdr-star-value">{userRating} / 5</span>
+                    {/* <span className="pdr-star-value">{userRating} / 5</span> */}
                   </div>
 
                   <input
@@ -679,29 +685,29 @@ useEffect(() => {
     document.body
   )}
 
-      {showAll &&
-        createPortal(
-          <div className="pdr-modal-overlay" onClick={() => setShowAll(false)}>
-            <div
-              className="pdr-modal"
-              role="dialog"
-              aria-modal="true"
-              aria-label="All reviews"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="pdr-modal-head">
-                <h3>All Reviews ({reviews.length})</h3>
-                <button type="button" onClick={() => setShowAll(false)} aria-label="Close">
-                  ✕
-                </button>
-              </div>
-              <div className="pdr-modal-body">
-                {reviews.map((rev, idx) => renderReview(rev, idx))}
-              </div>
-            </div>
-          </div>,
-          document.body
-        )}
+     {isAllOpen &&
+  createPortal(
+    <div className="pdr-modal-overlay" onClick={closeAll}>
+      <div
+        className="pdr-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="All reviews"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="pdr-modal-head">
+          <h3>All Reviews ({reviews.length})</h3>
+          <button type="button" onClick={closeAll} aria-label="Close">
+            ✕
+          </button>
+        </div>
+        <div className="pdr-modal-body">
+          {reviews.map((rev, idx) => renderReview(rev, idx))}
+        </div>
+      </div>
+    </div>,
+    document.body
+  )}
     </aside>
   );
 }

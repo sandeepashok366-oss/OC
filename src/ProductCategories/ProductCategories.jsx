@@ -59,8 +59,9 @@ import cBootle from "../assets/AllProduct/cBootle.png";
 import cElectric from "../assets/AllProduct/cElectric.png";
 import cKeyboard from "../assets/AllProduct/cKeyboard.png";
 import useCart from "../Custom/useCart";
-import tag from "../assets/shopCart.png";
+import tag from "../assets/bannerColor.png";
 import EShopBanner from "./EShopBanner";
+import TrendingShowcase from "./TrendingShowCase";
 const secondaryImages = [
       ShirtB, PantB,TshirtB,SuitB, cA, cB, cC, cD, cE, cF, cG, cH, cI, cBootle, cElectric, cKeyboard,
 ];
@@ -445,11 +446,23 @@ const bannerAfter = Math.min(gridView ? columns * 2 : 2, pageProducts.length);
   return (
     <>
       <Header />
-      <div className="promo-banner">
-  <img
-    src={tag}
-    alt="DemoShop Special Offers"
-  />
+ <div className="promo-banner">
+  <div className="promo-inner">
+    <img src={tag} alt="" />
+    <div className="promo-text">
+      <span>NEW SEASON COLLECTION</span>
+      <h2>Upgrade Your <b>Everyday Style</b></h2>
+      <p>Fashion, Accessories & Gadgets, all in one place</p>
+    </div>
+    {/* <button
+      type="button"
+      onClick={() =>
+        document.querySelector(".main-container")?.scrollIntoView({ behavior: "smooth" })
+      }
+    >
+      Shop Now →
+    </button> */}
+  </div>
 </div>
 
       <div className="ensemble-page">
@@ -723,11 +736,25 @@ const bannerAfter = Math.min(gridView ? columns * 2 : 2, pageProducts.length);
         />
       )}
 
-      {index === bannerAfter - 1 && (
-        <div className="grid-banner">
-          <EShopBanner />
-        </div>
-      )}
+    {index === (currentPage === 2 ? Math.min(gridView ? columns : 2, pageProducts.length) : bannerAfter) - 1 && (
+  <div className="grid-banner">
+    {currentPage === 2 ? (
+      <TrendingShowcase
+        heroImage={move1}
+        products={enrichedProducts.slice(0, 8)}
+        isLiked={(p) => isWishlisted(wishlistId(p.id))}
+        getQty={(p) => getQuantity(wishlistId(p.id))}
+        onWishlist={handleWishlist}
+        onAdd={handleAddToBag}
+        onUpdateQty={(p, qty) => handleUpdateQty(p.id, qty)}
+        onOpen={() => navigate("/productdetails")}
+        onExplore={() => navigate("/productdetails")}
+      />
+    ) : (
+      <EShopBanner />
+    )}
+  </div>
+)}
     </React.Fragment>
   );
 })}

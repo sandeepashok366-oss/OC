@@ -19,7 +19,7 @@ import SecondSectionProductDetails from './SecondSectionProductDetails';
 import ProductVariantSelector from '../Custom/ProductVarientSelector';
 import HeartButton from '../Custom/HeartButton';
 import OfferBanner from "./OfferBanner";
-
+import {CustomerReviewsSidebar} from "./ProductDetailandReview";
 /* Scroll to top button */
 const ScrollToTop = () => {
   const [visible, setVisible] = useState(false);
@@ -54,6 +54,24 @@ const ScrollToTop = () => {
   );
 };
 
+const createRipple = (e) => {
+  const button = e.currentTarget;
+  const rect = button.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height) * 2;
+
+  // keyboard (Enter/Space) se click ho to ripple center se shuru hoga
+  const x = e.clientX ? e.clientX - rect.left : rect.width / 2;
+  const y = e.clientY ? e.clientY - rect.top : rect.height / 2;
+
+  const ripple = document.createElement("span");
+  ripple.className = "ripple";
+  ripple.style.width = ripple.style.height = `${size}px`;
+  ripple.style.left = `${x - size / 2}px`;
+  ripple.style.top = `${y - size / 2}px`;
+
+  button.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 600);
+};
 const communityimg = [comm1];
 
 const product = {
@@ -164,7 +182,7 @@ function ProductDetails() {
   const [showRatingBreakdown, setShowRatingBreakdown] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [, setSelectVarient] = useState("");
- 
+ const [showReviews, setShowReviews] = useState(false);
   const isLongDesc = product.description.length > DESC_LIMIT;
   const visibleDesc =
     showFullDesc || !isLongDesc
@@ -224,7 +242,7 @@ function ProductDetails() {
 
             <div className="img-icons">
               <HeartButton />
-              <span title="Share">
+              <span title="Share" ClassName = "share-icon">
                 <svg viewBox="0 0 24 24">
                   <path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1" />
                 </svg>
@@ -383,7 +401,7 @@ function ProductDetails() {
 
           <ProductVariantSelector category="shoes" onVariantChange={setSelectVarient} />
 
-          <Accordion title="Top highlights" defaultOpen>
+          <Accordion title="Top highlights" >
             <InfoTable rows={highlights} />
           </Accordion>
 
@@ -428,12 +446,12 @@ function ProductDetails() {
 <div className="tr-card">
   <div className="tr-inner">
     <div className="tr-book">
-      <img src={product.images[0]} alt="Reviewed book" />
+      <img src={product.images[1]} alt="Reviewed book" />
     </div>
 
     <div className="tr-info">
       <div className="tr-title">
-        TOP RATING <i aria-hidden="true">✨</i>
+        {product.title} <i aria-hidden="true">✨</i>
       </div>
 
       <div className="tr-star-row">
@@ -442,14 +460,12 @@ function ProductDetails() {
           <span className="tr-stars-fill">★★★★★</span>
         </div>
         <button
-          type="button"
-          className="tr-view"
-          onClick={() =>
-            document.querySelector(".pdr-section")?.scrollIntoView({ behavior: "smooth" })
-          }
-        >
-          view
-        </button>
+  type="button"
+  className="tr-view"
+  onClick={() => setShowReviews(true)}
+>
+  view
+</button>
       </div>
     </div>
 
@@ -465,7 +481,9 @@ function ProductDetails() {
             <div className="side-community-text">
               <h3>Join the MAXZO Community</h3>
               <p>Reviews and ideas from shoppers like you</p>
-              <button type="button">Join Community →</button>
+             <button type="button" className="join-btn" onClick={createRipple}>
+  Join Community →
+</button>
             </div>
           </div>
 
@@ -485,7 +503,20 @@ function ProductDetails() {
       </div>
 
       <SimillarProduct />
-      <ProductAPlusSection />
+    
+  <ProductAPlusSection />
+
+ {/* <div id="aplus-section">
+<CustomerReviewsSidebar/>
+</div> */}
+
+<div style={{ display: "none" }}>
+  <CustomerReviewsSidebar
+    openAll={showReviews}
+    onCloseAll={() => setShowReviews(false)}
+  />
+</div>
+
       {/* <ProductDetailandReview /> */}
       <ScrollToTop />
       <Footer />

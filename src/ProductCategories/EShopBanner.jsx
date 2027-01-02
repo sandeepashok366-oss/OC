@@ -6,7 +6,6 @@ import GreenShirtEm from "../assets/greenShirtEm.png";
 import WhiteShirt from "../assets/WhiteShirtT.png";
 import BlueShirt from "../assets/BlueShirt.png";
 
-// greenShirt.png ab background hai, isliye shirts list me nahi hai
 const shirts = [WhiteShirt, BlueShirt, GreenShirtEm];
 
 export default function EShopBanner({ onShopClick }) {
@@ -33,7 +32,7 @@ export default function EShopBanner({ onShopClick }) {
           Shop Now →
         </button>
 
-        {/* White circle aur podium wali jagah */}
+        {/* White circle aur podium  */}
         <div className="eb-shirt-stage">
           {shirts.map((shirt, index) => (
             <img

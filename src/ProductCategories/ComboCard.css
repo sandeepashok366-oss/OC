@@ -1,0 +1,32 @@
+.combo{grid-column:span 2;container-type:inline-size;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:18px;border:1px solid #f1e4d3;border-radius:18px;background:linear-gradient(160deg,#fff8ee,#fff 65%);box-shadow:0 10px 24px -14px rgba(20,36,92,.28);color:#14245c}
+.list-view .combo{grid-column:1/-1}
+.combo-kicker{margin:0;font-size:11px;font-weight:700;color:#8a4b12}
+.combo-title{margin:0;font-size:15px}
+.combo-body{display:flex;align-items:center;gap:20px}
+.combo-stack{display:flex;flex:1.3;min-width:0}
+.combo-stack figure{position:relative;flex:1;min-width:0;margin:0;text-align:center}
+.combo-stack figure+figure{margin:36px 0 0 -8px}
+.combo-stack img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain;padding:8px;box-sizing:border-box;background:#fff;border:3px solid #fff;border-radius:12px;box-shadow:0 6px 16px rgba(20,36,92,.16)}
+.combo-stack figcaption{margin-top:6px;font-size:10.5px;color:#47516b}
+.combo-plus{position:absolute;right:-14px;top:45%;z-index:2;box-sizing:border-box;width:28px;height:28px;padding:8px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(20,36,92,.2)}
+.combo-info{flex:1;display:flex;flex-direction:column;gap:6px;font-size:12px}
+.combo-sizes{display:flex;align-items:center;gap:6px}
+.combo-sizes select{padding:5px 8px;border:1px solid #dce4f5;border-radius:16px;background:#fff;color:inherit;font:inherit;cursor:pointer}
+.combo-label{font-weight:600}
+.combo-price{font-size:26px}
+.combo-save{color:#7a849c}
+.combo-save b{display:inline-block;margin-left:4px;padding:3px 8px;border-radius:12px;background:#dcfce7;color:#166534;font-size:11px}
+.combo-actions{display:flex;gap:10px}
+.combo-add,.combo-qty{flex:1;height:38px;border-radius:10px}
+.combo-add{display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:linear-gradient(180deg,#ff8652,#f4622f);box-shadow:0 4px 0 #bd451c;color:#fff;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.combo-add:active{transform:translateY(3px);box-shadow:0 1px 0 #bd451c}
+.combo-qty{display:flex;align-items:center;justify-content:space-between;padding:0 6px;border:1.5px solid #f4622f;background:#fff7ed;font-size:12px;font-weight:800}
+.combo-qty button{width:28px;height:28px;border:0;border-radius:6px;background:#f4622f;color:#fff;cursor:pointer}
+.combo-wish{display:flex;align-items:center;gap:6px;border:0;background:none;color:inherit;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.combo-wish[aria-pressed="true"] svg{color:#ef4444}
+.combo button:focus-visible,.combo select:focus-visible{outline:2px solid #0754ee;outline-offset:2px}
+@container (max-width:420px){
+  .combo-body{flex-direction:column;align-items:stretch;gap:10px}
+  .combo-stack{width:100%;max-width:260px;margin:0 auto}
+  .combo-info{align-items:center}
+}

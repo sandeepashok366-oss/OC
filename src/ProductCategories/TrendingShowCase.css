@@ -1,0 +1,762 @@
+.ts-showcase-wrapper {
+  --ts-gap: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ts-gap);
+  width: 100%;
+  box-sizing: border-box;
+  align-items: stretch;
+}
+
+/* --- LEFT HERO CARD --- */
+.ts-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  min-height: 310px;
+  border-radius: 14px;
+  overflow: visible;
+  background: #0f2a24;
+  text-align: left;
+  isolation: isolate;
+}
+
+.ts-hero-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.ts-hero-media > img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s ease;
+}
+
+.ts-hero:hover .ts-hero-media > img {
+  transform: scale(1.03);
+}
+
+.ts-hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.85),
+    rgba(0, 0, 0, 0.4) 45%,
+    transparent 75%
+  );
+  pointer-events: none;
+}
+
+/* Right border ke beech smooth socket/notch (image ko hide kiye bina) */
+.ts-hero-media::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -28px;
+  z-index: 3;
+  width: 56px;
+  height: 56px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px #e5e7eb;
+  pointer-events: none;
+}
+
+/* --- BORDER MEETING ANIMATION (Seam Bridge) --- */
+.ts-seam-connector {
+  position: absolute;
+  top: 50%;
+  right: calc(-1 * var(--ts-gap) - 18px);
+  width: calc(var(--ts-gap) + 36px);
+  height: 76px;
+  transform: translateY(-50%);
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ts-seam-beam {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 140, 0, 0.1),
+    #ff8c00 45%,
+    #f97316 55%,
+    rgba(255, 140, 0, 0.1)
+  );
+  box-shadow: 0 0 14px rgba(255, 140, 0, 0.75);
+  overflow: hidden;
+}
+
+.ts-seam-beam::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -35%;
+  width: 35%;
+  height: 7px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 12px #ff8c00;
+  animation: tsBeamFlow 2.1s ease-in-out infinite;
+}
+
+.ts-seam-ring {
+  position: absolute;
+  left: 6px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 140, 0, 0.65);
+  animation: tsSeamRipple 2.1s ease-out infinite;
+}
+
+.ts-showcase-wrapper.is-seam-active .ts-seam-ring {
+  animation: tsSeamBurst 0.65s ease-out;
+}
+
+@keyframes tsBeamFlow {
+  0% {
+    left: -35%;
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    left: 115%;
+    opacity: 0;
+  }
+}
+
+@keyframes tsSeamRipple {
+  0% {
+    transform: scale(0.82);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+@keyframes tsSeamBurst {
+  0% {
+    transform: scale(0.95);
+    border-color: #ff8c00;
+    box-shadow: 0 0 0 0 rgba(255, 140, 0, 0.75);
+  }
+  100% {
+    transform: scale(1.55);
+    border-color: rgba(255, 140, 0, 0);
+    box-shadow: 0 0 0 14px rgba(255, 140, 0, 0);
+  }
+}
+
+.ts-hero-body {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  max-width: 380px;
+  padding: 28px;
+  box-sizing: border-box;
+  color: #fff;
+}
+
+.ts-hero-body h2 {
+  margin: 0;
+  font-size: 28px;
+  color: #fff;
+}
+
+.ts-hero-body p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ts-hero-body .ts-kicker {
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  opacity: 0.85;
+}
+
+.ts-pill {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ts-hero-body small {
+  margin-top: 4px;
+  opacity: 0.85;
+}
+
+.ts-hero-price {
+  font-size: 26px;
+}
+
+.ts-hero-rating {
+  font-size: 12px;
+}
+
+.ts-hero-rating b {
+  color: #f59e0b;
+}
+
+.ts-hero-body button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: #14245c;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.ts-hero-body button:hover {
+  background: #ff8c00;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* --- PULSATING HOTSPOT DOTS --- */
+.ts-hotspot {
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ts-hotspot-core {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #0f2a24;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.ts-hotspot.active .ts-hotspot-core,
+.ts-hotspot:hover .ts-hotspot-core {
+  background: #ff8c00;
+  border-color: #fff;
+  transform: scale(1.25);
+}
+
+.ts-hotspot-pulse {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  animation: tsPulse 1.8s infinite ease-out;
+}
+
+.ts-hotspot.active .ts-hotspot-pulse {
+  background: rgba(255, 140, 0, 0.65);
+}
+
+@keyframes tsPulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.ts-hotspot-tooltip {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(15, 23, 42, 0.9);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.ts-hotspot:hover .ts-hotspot-tooltip,
+.ts-hotspot.active .ts-hotspot-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* --- RIGHT PREVIEW CAROUSEL CARD --- */
+.ts-preview-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 20px;
+  box-sizing: border-box;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.ts-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f1f5f9;
+  margin-bottom: 14px;
+}
+
+.ts-carousel-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.ts-side-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #ff8c00;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Second card ke left border ka round arrow first card ke andar bridge karke connect */
+.ts-side-arrow--left.ts-side-arrow--docked {
+  left: calc(-1 * var(--ts-gap) - 36px);
+  width: 40px;
+  height: 40px;
+  background: #0f2a24;
+  color: #fff;
+  box-shadow:
+    0 0 0 4px #ffffff,
+    0 6px 18px rgba(255, 140, 0, 0.35);
+}
+
+.ts-side-arrow--right {
+  right: -10px;
+}
+
+.ts-side-arrow:hover {
+  background: #ff8c00;
+  border-color: #ff8c00;
+  color: #fff;
+  transform: translateY(-50%) scale(1.07);
+}
+
+.ts-preview-content {
+  display: grid;
+  grid-template-columns: 165px 1fr;
+  gap: 18px;
+  align-items: center;
+  width: 100%;
+  padding: 0 22px;
+  box-sizing: border-box;
+  animation: tsFadeSlide 0.28s ease;
+}
+
+@keyframes tsFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.ts-preview-img-box {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+.ts-preview-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ts-preview-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #ff8c00;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.ts-preview-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.ts-item-cat {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.5px;
+}
+
+.ts-preview-details h3 {
+  margin: 0;
+  font-size: 19px;
+  color: #0f172a;
+}
+
+.ts-item-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.ts-item-rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #334155;
+}
+
+.ts-star-icon {
+  color: #f59e0b;
+  fill: #f59e0b;
+}
+
+.ts-item-rating span {
+  color: #64748b;
+}
+
+.ts-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.ts-price {
+  font-size: 22px;
+  color: #0f172a;
+}
+
+.ts-mrp {
+  font-size: 13px;
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.ts-size-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.ts-size-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.ts-size-grid {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ts-size-btn {
+  min-width: 38px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ts-size-btn:hover {
+  border-color: #ff8c00;
+}
+
+.ts-size-btn.selected {
+  background: #fff7ed;
+  border-color: #ff8c00;
+  color: #ea580c;
+  box-shadow: 0 0 0 1px #ff8c00;
+}
+
+.ts-add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #ff8c00, #f97316);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.ts-add-btn:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(90deg, #f97316, #ea580c);
+}
+
+.ts-add-btn.added {
+  background: #0f766e;
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.3);
+}
+
+.ts-carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.ts-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: #cbd5e1;
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.ts-dot.active {
+  width: 24px;
+  background: #ff8c00;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 960px) {
+  .ts-showcase-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .ts-hero-media::before,
+  .ts-seam-connector {
+    display: none;
+  }
+
+  .ts-side-arrow--left.ts-side-arrow--docked {
+    left: -12px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+  }
+
+  .ts-hero {
+    min-height: 340px;
+  }
+
+  .ts-preview-content {
+    grid-template-columns: 130px 1fr;
+  }
+
+  .ts-preview-img-box {
+    height: 190px;
+  }
+}
+
+@media (max-width: 560px) {
+  .ts-hero-media::after {
+    background: linear-gradient(transparent 15%, rgba(0, 0, 0, 0.85));
+  }
+
+  .ts-hero-body {
+    max-width: none;
+    padding: 16px;
+  }
+
+  .ts-hero-body h2 {
+    font-size: 20px;
+  }
+
+  .ts-preview-content {
+    grid-template-columns: 1fr;
+    padding: 0 18px;
+  }
+
+  .ts-preview-img-box {
+    height: 180px;
+  }
+
+  .ts-side-arrow {
+    width: 30px;
+    height: 30px;
+  }
+}
+.ts-hero-media::before {
+  display: none;
+}
+
+
+/* Image poore card ke peeche rahe */
+.ts-hero .ts-hero-media {
+  position: absolute;
+  inset: 0;
+  height: auto;
+}
+
+@media (min-width: 961px) {
+  /* Dono card ki height kam */
+  .ts-showcase-wrapper .ts-hero,
+  .ts-showcase-wrapper .ts-preview-card {
+    height: 280px;
+    min-height: 0;
+  }
+
+  /* Left card ka content chhota */
+  .ts-hero-body { gap: 5px; padding: 16px 20px; max-width: 320px; }
+  .ts-hero-body h2 { font-size: 20px; }
+  .ts-hero-body p { font-size: 11px; }
+  .ts-pill { padding: 3px 9px; font-size: 9px; }
+  .ts-hero-body small { margin-top: 0; font-size: 10px; }
+  .ts-hero-price { font-size: 19px; }
+  .ts-hero-body button { margin-top: 2px; padding: 8px 16px; font-size: 11px; }
+
+  /* Right card ka content chhota */
+  .ts-preview-card { padding: 12px; }
+  .ts-preview-header,
+  .ts-item-desc { display: none; }
+  .ts-preview-content { grid-template-columns: 140px 1fr; gap: 14px; }
+  .ts-preview-img-box { height: 210px; }
+  .ts-preview-details { gap: 4px; }
+  .ts-preview-details h3 { font-size: 14px; }
+  .ts-price { font-size: 17px; }
+  .ts-size-btn { min-width: 30px; height: 26px; }
+  .ts-add-btn { margin-top: 2px; padding: 8px; font-size: 12px; }
+  .ts-carousel-dots { margin-top: 6px; padding-top: 6px; }
+}
+
+ @media (min-width: 961px) {
+  .ts-showcase-wrapper {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+   .ts-showcase-wrapper .ts-preview-card {
+    height: 240px;
+  }
+
+} 
+ 
+@media (min-width: 961px) {
+  .ts-showcase-wrapper .ts-preview-card {
+    height: 220px;
+    align-self: center; 
+    padding: 10px;
+  }
+
+  .ts-preview-img-box { height: 160px; }
+  .ts-preview-content { grid-template-columns: 120px 1fr; }
+  .ts-item-cat { display: none; }
+  .ts-preview-details h3 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ts-preview-details { min-width: 0; }
+  .ts-carousel-dots { margin-top: 4px; padding-top: 4px; }
+}
+
+
+/* Right card aur uska connector hatao */
+.ts-showcase-wrapper .ts-preview-card,
+.ts-showcase-wrapper .ts-seam-connector {
+  display: none;
+}
