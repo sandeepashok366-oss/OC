@@ -476,8 +476,10 @@
 .atc-coupon-input button {
   border: none;
   border-radius: 9px;
-  background: #1e3a8a;
-  color: white;
+  /* background: #1e3a8a; */
+
+  background: #ff9900;
+  color: rgb(31, 4, 4);
   padding: 0 15px;
   font-size: 12px;
   font-weight: 700;
@@ -485,9 +487,9 @@
   transition: 0.2s;
 }
 
-.atc-coupon-input button:hover {
+/* .atc-coupon-input button:hover {
   background: #2563eb;
-}
+} */
 
 .atc-coupon small {
   display: block;
@@ -521,10 +523,11 @@
 
 .atc-checkout {
   width: 100%;
-  min-height: 53px;
+  min-height: 45px;
   border: none;
-  border-radius: 11px;
-  background: linear-gradient(120deg, #f97316, #fb923c);
+  border-radius: 9px;
+  /* background: linear-gradient(120deg, #f97316, #fb923c); */
+  background: #ff9900;
   color: white;
   font-size: 14px;
   font-weight: 800;
@@ -533,12 +536,12 @@
   justify-content: center;
   gap: 10px;
   cursor: pointer;
-  box-shadow: 0 6px 15px rgba(249, 115, 22, 0.2);
+  /* box-shadow: 0 6px 15px rgba(249, 115, 22, 0.2); */
   transition: all 0.25s ease;
 }
 
 .atc-checkout:hover:not(:disabled) {
-  background: linear-gradient(120deg, #ea580c, #f97316);
+  background: #ff9900;
   transform: translateY(-2px);
   box-shadow: 0 9px 20px rgba(249, 115, 22, 0.28);
 }
@@ -1063,4 +1066,12 @@
 
 .atc-coupon-error {
   color: #dc2626;
+}
+
+.atc-checkout,
+.atc-checkout:hover:not(:disabled) {
+  border-radius: 9px;   
+  /* background: linear-gradient(135deg, #ffa63d, #f07c12); */
+   background: #ff9900;
+  color: #1c1205;
 }
